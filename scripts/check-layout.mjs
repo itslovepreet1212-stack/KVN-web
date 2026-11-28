@@ -43,6 +43,8 @@ for (const route of routes) {
         // Skip link is intentionally 1×1 until focused. Inline text links
         // inside a sentence are exempt from the 44px target rule (WCAG 2.5.8).
         if (el.classList.contains("skip-link")) continue;
+        // Hidden honeypot and decorative controls have no visible target.
+        if (el.closest('[aria-hidden="true"]')) continue;
         if (getComputedStyle(el).display === "inline") continue;
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
