@@ -10,6 +10,8 @@
  *
  * The route line is decorative — it claims no specific lanes.
  */
+import { RouteLine } from "@/components/home/route-line";
+
 const VIEWBOX = "0 0 959 593";
 
 /** Lodi, CA (38.134°N, 121.274°W) on this map. */
@@ -44,15 +46,8 @@ export function UsMap() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Route line — id kept for the scroll/load animation in milestone (d) */}
-        <path
-          id="route-line"
-          d={ROUTE_D}
-          stroke="var(--color-signal)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray="1 0"
-        />
+        {/* Route line — animated by its own client component after hydration. */}
+        <RouteLine d={ROUTE_D} />
 
         {/* Lodi marker */}
         <circle cx={LODI.x} cy={LODI.y} r="14" fill="var(--color-amber)" opacity="0.16" />

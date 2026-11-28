@@ -139,6 +139,35 @@ h3 {
   opacity: 0.35;
 }
 
+/* Lenis smooth-scroll helpers (only active when the runtime starts Lenis). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Page fade — CSS-only, so it also works without JS. */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+main {
+  animation: page-fade-in 400ms var(--ease-out-quart) both;
+}
+
 /* Skip link — visually hidden until focused, then pinned top-left. */
 .skip-link {
   position: absolute;

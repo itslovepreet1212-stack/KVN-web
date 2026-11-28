@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { safetyTasks } from "@/content/copy";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { LaneDivider } from "@/components/shared/lane-divider";
+import { Reveal } from "@/components/shared/reveal";
 
 /** Safety & compliance — the paperwork promise, on a light section. */
 export function SafetySection() {
@@ -33,7 +34,8 @@ export function SafetySection() {
             </p>
           </div>
 
-          <ol className="lg:col-span-6 lg:col-start-7">
+          <Reveal className="lg:col-span-6 lg:col-start-7">
+            <ol>
             {safetyTasks.map((task, index) => (
               <li
                 key={task}
@@ -45,7 +47,8 @@ export function SafetySection() {
                 <p className="text-[15px] leading-relaxed text-steel-ink">{task}</p>
               </li>
             ))}
-          </ol>
+            </ol>
+          </Reveal>
         </div>
 
         <LaneDivider className="mt-20" tone="light" />

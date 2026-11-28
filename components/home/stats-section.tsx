@@ -1,5 +1,7 @@
 import { site, fleet, confirmed } from "@/content/site";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Reveal } from "@/components/shared/reveal";
+import { CountUp } from "@/components/home/count-up";
 
 /** Formats the MCS-150 date: "2026-02-18" → "18 Feb 2026". */
 function formatDate(iso: string): string {
@@ -54,24 +56,33 @@ export function StatsSection() {
           tone="light"
         />
 
-        <dl className="mt-14 grid grid-cols-1 border-t border-paper-line sm:grid-cols-3">
+        <Reveal>
+          <dl className="mt-14 grid grid-cols-1 border-t border-paper-line sm:grid-cols-3">
           {stats.map((stat) => (
             <div
               key={stat.label}
               className="border-b border-paper-line py-8 sm:border-b-0 sm:border-r sm:px-8 sm:first:pl-0 sm:last:border-r-0"
             >
-              <dd
-                className="wide font-display font-extrabold text-ink"
-                style={{ fontSize: stat.isText ? "var(--text-h2)" : "var(--text-h1)" }}
-                {...(!stat.isText ? { "data-countup": String(stat.value) } : {})}
-              >
-                {stat.value}
-              </dd>
+              {stat.isText ? (
+                <dd
+                  className="wide font-display font-extrabold text-ink"
+                  style={{ fontSize: "var(--text-h2)" }}
+                >
+                  {stat.value}
+                </dd>
+              ) : (
+                <CountUp
+                  value={stat.value as number}
+                  className="wide font-display font-extrabold text-ink"
+                  style={{ fontSize: "var(--text-h1)" }}
+                />
+              )}
               <dt className="label mt-4 text-signal">{stat.label}</dt>
               <p className="mt-2 text-sm text-steel-ink">{stat.note}</p>
             </div>
           ))}
         </dl>
+        </Reveal>
 
         <p className="label mt-8 text-steel-ink">
           MCS-150 last filed {formatDate(site.mcs150Filed)} · USDOT {site.usdot}

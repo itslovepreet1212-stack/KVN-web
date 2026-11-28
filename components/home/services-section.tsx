@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/content/copy";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { LaneDivider } from "@/components/shared/lane-divider";
+import { Reveal } from "@/components/shared/reveal";
 
 /** The four in-house teams, as numbered cards. */
 export function ServicesSection() {
@@ -16,7 +17,8 @@ export function ServicesSection() {
           lede="Dispatch, tracking, safety and breakdowns are handled by the same team, so nothing is handed off and forgotten."
         />
 
-        <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-graphite-line bg-graphite-line md:grid-cols-2">
+        <Reveal>
+          <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-graphite-line bg-graphite-line md:grid-cols-2">
           {services.map((service) => (
             <li key={service.id} className="bg-graphite">
               <article className="flex h-full flex-col p-7 md:p-9">
@@ -42,7 +44,8 @@ export function ServicesSection() {
               </article>
             </li>
           ))}
-        </ul>
+          </ul>
+        </Reveal>
 
         <p className="mt-10">
           <Link
