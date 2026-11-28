@@ -54,7 +54,7 @@ export function MobileNav() {
           className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink"
         >
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-graphite-line px-4">
-            <Link href="/" aria-label="KVN Transport Inc. — home" className="flex items-center gap-3">
+            <Link href="/" aria-label="KVN Transport Inc. — home" className="flex min-h-11 items-center gap-3">
               <Logo className="h-9 w-16" />
               <span className="font-display wide text-[13px] font-extrabold tracking-tight text-paper">
                 KVN TRANSPORT INC.

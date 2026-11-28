@@ -1,15 +1,21 @@
-import { SectionHeading } from "@/components/shared/section-heading";
-import { LaneDivider } from "@/components/shared/lane-divider";
+import { Hero } from "@/components/home/hero";
+import { VerifyStrip } from "@/components/home/verify-strip";
+import { ServicesSection } from "@/components/home/services-section";
+import { StatsSection } from "@/components/home/stats-section";
+import { LoadTimeline } from "@/components/home/load-timeline";
+import { SafetySection } from "@/components/home/safety-section";
+import { CtaBand } from "@/components/home/cta-band";
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-20 md:px-6 md:py-28">
-      <SectionHeading
-        label="Under construction"
-        title="KVN Transport Inc — site in build."
-        lede="The full home page lands in milestone (b). Layout, tokens, fonts and the logo are in place."
-      />
-      <LaneDivider className="mt-16" />
-    </div>
+    <>
+      <Hero />
+      <VerifyStrip />
+      <ServicesSection />
+      <StatsSection />
+      <LoadTimeline />
+      <SafetySection />
+      <CtaBand />
+    </>
   );
 }

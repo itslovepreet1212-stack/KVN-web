@@ -12,7 +12,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="KVN Transport Inc. — home"
-          className="flex items-center gap-3"
+          className="flex min-h-11 items-center gap-3"
         >
           <Logo className="h-9 w-16 md:h-10 md:w-[71px]" priority />
           <span className="flex flex-col leading-none">
@@ -28,7 +28,7 @@ export function SiteHeader() {
 
           <a
             href={`tel:${site.phone.href}`}
-            className="hidden items-center gap-2 py-2.5 text-steel transition-colors duration-150 hover:text-paper xl:flex"
+            className="hidden min-h-11 items-center gap-2 py-2.5 text-steel transition-colors duration-150 hover:text-paper xl:flex"
           >
             <Phone className="h-4 w-4" aria-hidden />
             <span className="font-mono text-[13px]">{site.phone.display}</span>

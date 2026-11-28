@@ -7,6 +7,9 @@
    ================================================================== */
 
 @theme {
+  /* --- Utility tokens --- */
+  --color-white: #ffffff; /* named so bg-white/text-white stay token-backed */
+
   /* --- Surfaces (dark) --- */
   --color-ink: #0b0c0f; /* primary dark */
   --color-ink-deep: #060709; /* darker shade for the hero */
@@ -34,7 +37,7 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* --- Fluid type scale (clamp: mobile floor → desktop ceiling) --- */
-  --text-display: clamp(2.75rem, 6.5vw + 1rem, 7rem);
+  --text-display: clamp(2.75rem, 6.5vw + 1rem, 6.5rem);
   --text-display--line-height: 0.95;
   --text-display--letter-spacing: -0.03em;
 
@@ -76,9 +79,12 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Never `hidden` — clip keeps sticky/anchor behaviour intact. */
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-sans);
@@ -86,9 +92,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Long words in display headings wrap instead of overflowing narrow screens. */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
 ::selection {
   background-color: var(--color-signal);
-  color: #fff;
+  color: var(--color-white);
 }
 
 :focus-visible {

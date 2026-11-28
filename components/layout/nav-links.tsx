@@ -19,7 +19,7 @@ export function NavLinks({ className }: { className?: string }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative py-2.5 text-sm text-steel transition-colors duration-150 hover:text-paper",
+                "relative flex min-h-11 items-center px-2 py-2.5 text-sm text-steel transition-colors duration-150 hover:text-paper",
                 "after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-signal after:transition-transform after:duration-150 after:ease-out-quart hover:after:scale-x-100",
                 active && "text-paper after:scale-x-100",
               )}

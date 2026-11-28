@@ -13,7 +13,7 @@ function ExternalRecordLink({ href, children }: { href: string; children: React.
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-paper underline decoration-signal decoration-1 underline-offset-4 transition-colors duration-150 hover:text-amber"
+      className="inline-flex min-h-11 items-center gap-1 text-paper underline decoration-signal decoration-1 underline-offset-4 transition-colors duration-150 hover:text-amber"
     >
       {children}
       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
