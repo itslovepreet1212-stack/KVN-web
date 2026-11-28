@@ -16,11 +16,13 @@ export function Logo({ className, sizes = "120px", priority = false }: LogoProps
   return (
     <span className={cn("relative block h-10 w-[71px]", className)}>
       <Image
-        src="/brand/kvn-logo-sm.png"
+        src="/brand/kvn-logo-header.png"
         alt=""
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized
+        fetchPriority={priority ? "high" : "auto"}
         className="object-contain mix-blend-screen"
       />
     </span>

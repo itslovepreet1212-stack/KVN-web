@@ -1,42 +1,49 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
+import { saferUrl } from "@/lib/fmcsa";
 
 /**
- * Closing call-to-action band — Signal Red, used once per page.
- * White on #D7261E measures 4.8:1 (WCAG AA).
+ * Closing call-to-action band — ink with a single coral action.
+ * The accent never fills a whole viewport.
  */
 export function CtaBand() {
   return (
-    <section aria-labelledby="cta-heading" className="bg-signal text-white">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-10 px-4 py-16 md:px-6 md:py-20 lg:grid-cols-12">
+    <section aria-labelledby="cta-heading" className="bg-ink text-white">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="label text-white/80">Next step</p>
+          <p className="label text-amber">Next step</p>
           <h2
             id="cta-heading"
-            className="wide mt-4 font-display text-h2 font-extrabold text-white"
+            className="mt-4 max-w-2xl font-display text-h2 font-semibold tracking-tight text-white"
           >
             Send us the lane.
           </h2>
-          <p className="mt-4 max-w-xl text-lede text-white/90">
+          <p className="mt-4 max-w-xl text-lede text-steel">
             Pickup and delivery, dates, and the rate or rate basis. The desk confirms
             capacity and the rate by return.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-12 items-center rounded-[2px] bg-paper px-7 text-sm font-medium text-ink transition-colors duration-150 hover:bg-white"
-          >
-            Work with us
+        <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+          <Link href="/broker-onboarding" className="btn btn-primary">
+            Book a load
           </Link>
           <a
-            href={`tel:${site.phone.href}`}
-            className="inline-flex min-h-12 items-center gap-2 rounded-[2px] border border-white/70 px-7 text-sm font-medium text-white transition-colors duration-150 hover:bg-white/10"
+            href={saferUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary text-white"
           >
-            <Phone className="h-4 w-4" aria-hidden />
-            <span className="font-mono">{site.phone.display}</span>
+            Verify on FMCSA
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a
+            href={`tel:${site.phone.href}`}
+            className="record inline-flex min-h-11 items-center text-sm text-steel underline decoration-signal decoration-1 underline-offset-4 transition-colors duration-150 hover:text-white"
+          >
+            {site.phone.display}
           </a>
         </div>
       </div>

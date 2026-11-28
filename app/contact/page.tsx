@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Contact KVN Transport Inc in Lodi, California — phone (209) 328-0212, email, and USDOT 3530636. For freight brokers and professional drivers.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
-  // Only the boolean is sent to the browser; provider keys stay server-side.
   const emailConfigured = Boolean(
     process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL,
   );
@@ -37,53 +37,51 @@ export default function ContactPage() {
         ]}
       />
 
-      <section aria-labelledby="contact-channels-heading" className="bg-ink">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
+      <section aria-labelledby="contact-channels-heading" className="bg-graphite text-ink">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="label text-amber">Direct</p>
+            <p className="label text-signal-ink">Direct</p>
             <h2
               id="contact-channels-heading"
-              className="wide mt-4 font-display text-h2 font-bold text-paper"
+              className="mt-4 font-display text-h2 font-semibold tracking-tight text-ink"
             >
               Three ways in.
             </h2>
           </div>
 
-          <div className="flex flex-col gap-px border border-graphite-line bg-graphite-line lg:col-span-7 lg:col-start-6">
+          <div className="flex flex-col gap-4 lg:col-span-7 lg:col-start-6">
             <a
               href={`tel:${site.phone.href}`}
-              className="flex min-h-24 items-center gap-5 bg-graphite p-7 transition-colors duration-150 hover:bg-graphite-soft"
+              className="card flex min-h-24 items-center gap-5 p-7 transition-opacity duration-150 hover:opacity-90"
             >
-              <Phone className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+              <Phone className="h-5 w-5 shrink-0 text-signal-ink" aria-hidden />
               <span>
-                <span className="label block text-steel">Call</span>
-                <span className="font-mono text-lg text-paper">{site.phone.display}</span>
+                <span className="label block text-steel-ink">Call</span>
+                <span className="record text-lg text-ink">{site.phone.display}</span>
               </span>
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="flex min-h-24 items-center gap-5 bg-graphite p-7 transition-colors duration-150 hover:bg-graphite-soft"
+              className="card flex min-h-24 items-center gap-5 p-7 transition-opacity duration-150 hover:opacity-90"
             >
-              <Mail className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+              <Mail className="h-5 w-5 shrink-0 text-signal-ink" aria-hidden />
               <span className="min-w-0">
-                <span className="label block text-steel">Email</span>
-                <span className="block break-all font-mono text-lg text-paper">
-                  {site.email}
-                </span>
+                <span className="label block text-steel-ink">Email</span>
+                <span className="record block break-all text-lg text-ink">{site.email}</span>
               </span>
             </a>
-            <div className="flex min-h-24 items-center gap-5 bg-graphite p-7">
-              <MapPin className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+            <div className="card flex min-h-24 items-center gap-5 p-7">
+              <MapPin className="h-5 w-5 shrink-0 text-signal-ink" aria-hidden />
               <span>
-                <span className="label block text-steel">Principal place of business</span>
-                <span className="text-paper">{site.address.display}</span>
+                <span className="label block text-steel-ink">Principal place of business</span>
+                <span className="text-ink">{site.address.display}</span>
               </span>
             </div>
             <ConfirmGuard fact={operations.businessHours}>
               {(hours) => (
-                <div className="flex min-h-24 items-center gap-5 bg-graphite p-7">
-                  <span className="label text-steel">Hours</span>
-                  <span className="text-paper">{hours}</span>
+                <div className="card flex min-h-24 items-center gap-5 p-7">
+                  <span className="label text-steel-ink">Hours</span>
+                  <span className="text-ink">{hours}</span>
                 </div>
               )}
             </ConfirmGuard>
@@ -92,12 +90,12 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="contact-form-heading" className="bg-paper text-ink">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="label text-signal">Write to the desk</p>
+            <p className="label text-signal-ink">Write to the desk</p>
             <h2
               id="contact-form-heading"
-              className="wide mt-4 font-display text-h2 font-bold text-ink"
+              className="mt-4 font-display text-h2 font-semibold tracking-tight text-ink"
             >
               Send a note.
             </h2>

@@ -35,19 +35,15 @@ export function LoadTimeline() {
         const steps = Array.from(section.querySelectorAll<HTMLElement>("[data-step]"));
         if (!sticky || steps.length === 0) return;
 
-        // Pin the heading while the steps scroll past it.
         ScrollTrigger.create({
           trigger: section,
           start: "top top+=96", // below the sticky header
           endTrigger: steps[steps.length - 1],
-          // Hold the heading until the final step passes the viewport middle.
-          // "bottom bottom" ends too early at laptop heights.
           end: "bottom center",
           pin: sticky,
           pinSpacing: false,
         });
 
-        // Each step brightens as it reaches the reading position.
         const reveals = steps.map((step) =>
           gsap.fromTo(
             step,
@@ -83,10 +79,10 @@ export function LoadTimeline() {
       ref={sectionRef}
       aria-labelledby="timeline-heading"
       data-timeline-section=""
-      className="bg-ink"
+      className="bg-graphite text-ink"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-20 md:px-6 md:py-28">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto max-w-[1280px] px-4 py-16 md:px-6 md:py-24">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
           {/* This column pins on desktop. */}
           <div data-timeline-sticky="" className="self-start lg:col-span-4">
             <SectionHeading
@@ -94,33 +90,32 @@ export function LoadTimeline() {
               label="03 — A load, start to finish"
               title="Six steps, one desk."
               lede="The same team books the load, confirms it, tracks it and invoices it. Here is exactly what happens."
+              tone="light"
             />
           </div>
 
-          <ol className="border-t border-graphite-line lg:col-span-7 lg:col-start-6">
+          <ol className="border-t border-paper-line lg:col-span-7 lg:col-start-6">
             {loadStages.map((stage) => (
               <li
                 key={stage.id}
                 data-step={stage.id}
-                className="grid grid-cols-1 gap-3 border-b border-graphite-line py-8 md:grid-cols-12 md:gap-8 md:py-10"
+                className="grid grid-cols-1 gap-3 border-b border-paper-line py-7 md:grid-cols-12 md:gap-8 md:py-8"
               >
                 <div className="md:col-span-2">
-                  <span className="label text-amber">{stage.number}</span>
+                  <span className="record label text-signal-ink">{stage.number}</span>
                 </div>
                 <div className="md:col-span-4">
-                  <h3 className="wide font-display text-h4 font-bold text-paper">
-                    {stage.title}
-                  </h3>
+                  <h3 className="font-display text-h4 font-semibold text-ink">{stage.title}</h3>
                 </div>
                 <div className="md:col-span-6">
-                  <p className="text-steel">{stage.body}</p>
+                  <p className="text-sm leading-relaxed text-steel-ink">{stage.body}</p>
                 </div>
               </li>
             ))}
           </ol>
         </div>
 
-        <LaneDivider className="mt-20" />
+        <LaneDivider className="mt-16" tone="light" />
       </div>
     </section>
   );

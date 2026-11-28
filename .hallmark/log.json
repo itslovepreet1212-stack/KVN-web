@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-11-28",
+    "scope": "app",
+    "genre": "modern-minimal",
+    "macrostructure": "Bento Grid · Workbench · Long Document",
+    "theme": "Coral",
+    "enrichment": "E2 tinted public-domain US outline (existing asset family)",
+    "nav": "N1b",
+    "footer": "Ft1",
+    "designSystem": "design.md",
+    "brief": "KVN Transport Inc — whole-site redesign from vague dark/red design to a concrete warm paper + coral + Geist system",
+    "preEmitCritique": "P5 H4 E5 S4 R5 V4",
+    "contrast": "pass (40-41)",
+    "slop": "pass (42-45, 46-49, 50-57)"
+  }
+]

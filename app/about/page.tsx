@@ -7,7 +7,8 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "KVN Transport Inc is a US for-hire motor carrier headquartered in Lodi, California. Verified FMCSA facts and the three principles behind the company name. USDOT 3530636.",
+    "KVN Transport Inc is a US for-hire motor carrier with a registered address in Lodi, California. Verified FMCSA facts and the three principles behind the company name. USDOT 3530636.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -16,7 +17,7 @@ export default function AboutPage() {
       <PageHero
         label="07 — About"
         title="A carrier you can look up."
-        lede={`${site.name} is a US motor carrier headquartered in ${site.address.city}, ${site.address.region}. The company runs its own fleet with in-house dispatch, track & trace, safety and road service.`}
+        lede={`${site.name} is a US motor carrier with a registered address in ${site.address.city}, ${site.address.region}. The company runs its own fleet with in-house dispatch, track & trace, safety and road service.`}
         facts={[
           { label: "Legal name", value: site.legalName },
           { label: "USDOT", value: site.usdot },
@@ -24,13 +25,12 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Editorial split: the name's three principles, one per column. */}
       <section aria-labelledby="principles-heading" className="bg-paper text-ink">
-        <div className="mx-auto max-w-[1280px] px-4 py-16 md:px-6 md:py-24">
-          <p className="label text-signal">The name</p>
+        <div className="mx-auto max-w-[1280px] px-4 py-14 md:px-6 md:py-20">
+          <p className="label text-signal-ink">The name</p>
           <h2
             id="principles-heading"
-            className="wide mt-4 max-w-3xl font-display text-h2 font-bold text-ink"
+            className="mt-4 max-w-3xl font-display text-h2 font-semibold tracking-tight text-ink"
           >
             {site.tagline}
           </h2>
@@ -39,13 +39,18 @@ export default function AboutPage() {
             cannot verify.
           </p>
 
-          <ol className="mt-12 grid grid-cols-1 gap-px border border-paper-line bg-paper-line md:grid-cols-3">
+          <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12">
             {principles.map((principle, index) => (
-              <li key={principle.term} className="flex flex-col bg-paper p-8">
-                <span className="label text-signal">
+              <li
+                key={principle.term}
+                className={`card flex flex-col p-7 md:p-9 ${
+                  index === 0 ? "md:col-span-6" : "md:col-span-3"
+                }`}
+              >
+                <span className="record label text-signal-ink">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="wide mt-12 font-display text-h3 font-bold text-ink">
+                <h3 className="mt-10 font-display text-h3 font-semibold tracking-tight text-ink">
                   {principle.term}
                 </h3>
                 <p className="mt-4 text-steel-ink">{principle.meaning}</p>
@@ -55,11 +60,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="facts-heading" className="bg-ink">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12">
+      <section aria-labelledby="facts-heading" className="bg-ink text-white">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <p className="label text-amber">On the record</p>
-            <h2 id="facts-heading" className="wide mt-4 font-display text-h2 font-bold text-paper">
+            <h2 id="facts-heading" className="mt-4 font-display text-h2 font-semibold tracking-tight text-white">
               Public facts
             </h2>
             <p className="mt-5 text-steel">
@@ -78,10 +83,10 @@ export default function AboutPage() {
             ].map((row) => (
               <div
                 key={row.label}
-                className="grid grid-cols-1 gap-2 border-b border-graphite-line py-5 first:border-t sm:grid-cols-12 sm:gap-6"
+                className="grid grid-cols-1 gap-2 border-b border-white/15 py-5 first:border-t sm:grid-cols-12 sm:gap-6"
               >
                 <dt className="label pt-1 text-steel sm:col-span-5">{row.label}</dt>
-                <dd className="text-paper sm:col-span-7">{row.value}</dd>
+                <dd className="text-white sm:col-span-7">{row.value}</dd>
               </div>
             ))}
           </dl>

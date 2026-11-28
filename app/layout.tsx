@@ -1,68 +1,65 @@
 import type { Metadata } from "next";
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionRuntime } from "@/components/motion/motion-runtime";
+import { SiteAnalytics } from "@/components/analytics/site-analytics";
+import { organizationJsonLd, siteDescription, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 /* Fonts are self-hosted by next/font — no requests to Google at runtime. */
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const jetbrainsMono = Geist_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
 });
 
-/** One env var controls canonical URLs, sitemap and Open Graph. */
-const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
-
-const description =
-  "KVN Transport Inc is a US for-hire motor carrier running interstate general freight — USDOT 3530636, MC-1175265, Lodi, California. Dispatch, track & trace, safety & compliance and road service.";
+const title = "KVN Transport Inc — US for-hire motor carrier · USDOT 3530636";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "KVN Transport Inc — US for-hire motor carrier · USDOT 3530636",
-    template: "%s | KVN Transport Inc",
-  },
-  description,
+  title: { default: title, template: "%s | KVN Transport Inc" },
+  description: siteDescription,
+  applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     url: siteUrl,
     locale: "en_US",
-    title: "KVN Transport Inc — US for-hire motor carrier · USDOT 3530636",
-    description,
+    title,
+    description: siteDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "KVN Transport Inc — US for-hire motor carrier · USDOT 3530636",
-    description,
+    title,
+    description: siteDescription,
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const analyticsEnabled = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true";
+
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${geist.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col bg-paper text-ink">
+        {/* Native script is correct for non-executable structured data. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: organizationJsonLd }}
+        />
         <MotionRuntime />
+        {analyticsEnabled && <SiteAnalytics />}
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -71,7 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

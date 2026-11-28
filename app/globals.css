@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../tokens.css";
 
 /* ==================================================================
    DESIGN TOKENS
@@ -20,6 +21,7 @@
   /* --- Accent --- */
   --color-signal: #d7261e; /* brand red — CTAs, emphasis, sparingly */
   --color-signal-deep: #b71f19; /* pressed / hover */
+  --color-signal-ink: #b71f19; /* text on Paper — darker for WCAG AA */
   --color-amber: #f2b33d; /* road-line details, focus ring */
 
   /* --- Surfaces (light) --- */
@@ -243,4 +245,249 @@ main {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==================================================================
+   HALLMARK · design.md / Coral / modern-minimal
+   Locked system for this app. Earlier rules above stay in place; these
+   declarations are the active project tokens and base rules.
+   ================================================================== */
+
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4
+ * Hallmark · genre: modern-minimal · macrostructure: Bento Grid / Workbench /
+ * Long Document · design-system: design.md · designed-as-app · theme: Coral
+ * nav: N1b · footer: Ft1 · contrast: pass (40–41) · slop: pass (42–45, 46–49, 50–57)
+ */
+
+@theme {
+  --color-white: oklch(99% 0.005 70);
+  --color-ink: oklch(20% 0.020 60);
+  --color-ink-deep: oklch(16% 0.018 60);
+  --color-graphite: oklch(94% 0.012 68);
+  --color-graphite-soft: oklch(90% 0.014 66);
+  --color-graphite-line: oklch(86% 0.012 70);
+  --color-rule-2: oklch(75% 0.014 68);
+  --color-focus: oklch(50% 0.180 30);
+  --color-signal: oklch(56% 0.170 30);
+  --color-signal-deep: oklch(48% 0.170 30);
+  --color-signal-ink: oklch(48% 0.170 30);
+  --color-amber: oklch(84% 0.050 70);
+  --color-paper: oklch(97% 0.008 70);
+  --color-paper-2: oklch(94% 0.012 68);
+  --color-paper-3: oklch(90% 0.014 66);
+  --color-paper-bright: oklch(99% 0.005 70);
+  --color-paper-line: oklch(86% 0.012 70);
+  --color-rule: oklch(86% 0.012 70);
+  --color-steel: oklch(80% 0.012 70);
+  --color-steel-ink: oklch(48% 0.012 65);
+
+  --font-display: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-body: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-h1: clamp(2.25rem, 4vw + 0.75rem, 3.75rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.75rem, 2.5vw + 0.75rem, 2.75rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.020em;
+  --text-h3: clamp(1.25rem, 1.2vw + 0.85rem, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h4: clamp(1.0625rem, 0.6vw + 0.9rem, 1.25rem);
+  --text-h4--line-height: 1.35;
+  --text-lede--line-height: 1.55;
+  --text-label: 0.6875rem;
+  --text-label--letter-spacing: 0.12em;
+
+  --radius-card: 14px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-signal);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Eyebrows are Geist, not mono. Mono is reserved for record numbers. */
+.label {
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+.record {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The earlier variable-width Geist predecessor had a width axis; Geist does
+   not. Neutralise the old classes so no stale markup can shift tracking. */
+.wide,
+.condensed {
+  font-variation-settings: normal;
+}
+
+/* No film grain, no page-entry fade. One 180 ms crossfade on interaction. */
+.grain {
+  display: none;
+}
+
+main {
+  animation: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: opacity, background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.btn:hover {
+  opacity: 0.86;
+}
+
+.btn:active {
+  opacity: 1;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn-primary {
+  background-color: var(--color-signal);
+  color: var(--color-white);
+  border: 1px solid var(--color-signal);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-signal-deep);
+  border-color: var(--color-signal-deep);
+}
+
+.btn-primary:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+.card {
+  background-color: var(--color-paper-bright);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+/* Inputs: 1px border in every state; focus is an outline, never a width shift. */
+.control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background-color: var(--color-paper-bright);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  transition-property: border-color, background-color, outline-color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.control::placeholder {
+  color: var(--color-steel-ink);
+}
+
+.control:hover {
+  border-color: var(--color-rule-2);
+}
+
+.control:focus,
+.control:focus-visible {
+  border-color: var(--color-rule-2);
+  outline-color: var(--color-focus);
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--color-signal-ink);
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.helper {
+  min-height: 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-signal-ink);
+}
+
+.lane-divider {
+  height: 1px;
+  opacity: 0.8;
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 18px,
+    transparent 18px 26px
+  );
+}
+
+/* Skip link inherits the one accent and the pill shape. */
+.skip-link:focus {
+  background-color: var(--color-signal);
+  color: var(--color-white);
+  border-radius: var(--radius-pill);
 }

@@ -20,7 +20,7 @@ type CountUpProps = {
  * this component's own subtree has hydrated.
  */
 export function CountUp({ value, className, style }: CountUpProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
@@ -46,13 +46,8 @@ export function CountUp({ value, className, style }: CountUpProps) {
   }, [value]);
 
   return (
-    <dd
-      ref={ref}
-      className={className}
-      style={style}
-      data-countup={String(value)}
-    >
+    <span ref={ref} className={className} style={style} data-countup={String(value)}>
       {value}
-    </dd>
+    </span>
   );
 }

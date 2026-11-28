@@ -1,8 +1,8 @@
 /**
  * US outline with the signature route line.
  *
- * - public/map/us-map-dark.svg is the public-domain Wikimedia blank US
- *   map, restyled for the dark theme (source: assets/brand/…).
+ * - public/map/us-map-light.svg is the public-domain Wikimedia blank US map,
+ *   retinted for the warm paper theme (source: assets/brand/…).
  * - The route line and the Lodi dot are overlay geometry in the same
  *   959×593 viewBox, so they align exactly with the <img> beneath.
  * - Lodi's pixel position was computed by scripts/find-lodi.mjs and
@@ -31,7 +31,7 @@ export function UsMap() {
           optimize vector files, and width/height are set for CLS. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/map/us-map-dark.svg"
+        src="/map/us-map-light.svg"
         alt=""
         width={959}
         height={593}
@@ -46,19 +46,17 @@ export function UsMap() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Route line — animated by its own client component after hydration. */}
         <RouteLine d={ROUTE_D} />
 
-        {/* Lodi marker */}
-        <circle cx={LODI.x} cy={LODI.y} r="14" fill="var(--color-amber)" opacity="0.16" />
-        <circle cx={LODI.x} cy={LODI.y} r="5.5" fill="var(--color-amber)" />
+        <circle cx={LODI.x} cy={LODI.y} r="14" fill="var(--color-signal-ink)" opacity="0.14" />
+        <circle cx={LODI.x} cy={LODI.y} r="5.5" fill="var(--color-signal-ink)" />
         <text
           x={LODI.x + 14}
           y={LODI.y - 12}
-          className="font-mono"
+          className="record"
           fontSize="17"
           letterSpacing="2.5"
-          fill="var(--color-amber)"
+          fill="var(--color-signal-ink)"
         >
           LODI, CA
         </text>

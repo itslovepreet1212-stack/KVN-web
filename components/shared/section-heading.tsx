@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
-  /** Mono eyebrow, e.g. "01 — Services" or "Verify us". */
+  /** Short eyebrow, e.g. "01 — Services" or "Verify us". */
   label: string;
   /** Main heading text. */
   title: React.ReactNode;
   /** Optional supporting paragraph. */
   lede?: React.ReactNode;
-  /** Light sections use dark text. */
+  /** Light sections use dark text; dark proof rails use paper text. */
   tone?: "dark" | "light";
   className?: string;
   /** Heading level for the document outline. */
@@ -16,10 +16,7 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-/**
- * The standard section header: mono label, big Archivo heading, optional lede.
- * Used by every section so rhythm stays consistent across pages.
- */
+/** Eyebrow above the heading in the same column — never beside it. */
 export function SectionHeading({
   label,
   title,
@@ -32,32 +29,19 @@ export function SectionHeading({
   const isDark = tone === "dark";
 
   return (
-    <div className={cn("max-w-3xl", className)}>
-      <p
-        className={cn(
-          "label flex items-center gap-3",
-          isDark ? "text-amber" : "text-signal",
-        )}
-      >
-        <span aria-hidden className={cn("h-px w-8", isDark ? "bg-amber" : "bg-signal")} />
-        {label}
-      </p>
+    <div className={cn("max-w-2xl", className)}>
+      <p className={cn("label", isDark ? "text-amber" : "text-signal-ink")}>{label}</p>
       <Heading
         id={id}
         className={cn(
-          "wide mt-5 font-display text-h2 font-bold",
-          isDark ? "text-paper" : "text-ink",
+          "mt-4 font-display text-h2 font-semibold tracking-tight",
+          isDark ? "text-white" : "text-ink",
         )}
       >
         {title}
       </Heading>
       {lede && (
-        <p
-          className={cn(
-            "mt-5 max-w-2xl text-lede",
-            isDark ? "text-steel" : "text-steel-ink",
-          )}
-        >
+        <p className={cn("mt-4 max-w-xl text-lede", isDark ? "text-steel" : "text-steel-ink")}>
           {lede}
         </p>
       )}

@@ -8,7 +8,7 @@ import Lenis from "lenis";
  * Site-wide smooth scrolling only.
  *
  * Every animation that mutates page DOM lives in the component that owns
- * that DOM (RouteLine, CountUp, LoadTimeline, Reveal). This runtime used to
+ * that DOM (RouteLine, CountUp, LoadTimeline). This runtime used to
  * reach into those nodes from the root layout, which mutated
  * server-rendered content before it hydrated and caused a React mismatch.
  *

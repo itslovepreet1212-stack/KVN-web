@@ -1,0 +1,99 @@
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4
+ * Hallmark · design-system: design.md · theme: Coral · genre: modern-minimal
+ * Palette anchor: warm coral (hue 30). Neutral tints lean warm (hue 60–80).
+ * Contrast verified: ink/paper 16.6:1 · muted/paper 6.0:1 · accent-ink/accent 4.9:1.
+ */
+:root {
+  /* Colour — paper */
+  --color-paper:       oklch(97% 0.008 70);
+  --color-paper-2:     oklch(94% 0.012 68);
+  --color-paper-3:     oklch(90% 0.014 66);
+  --color-white:       oklch(99% 0.005 70);
+
+  /* Colour — structure */
+  --color-rule:        oklch(86% 0.012 70);
+  --color-rule-2:      oklch(75% 0.014 68);
+  --color-muted:       oklch(48% 0.012 65);
+  --color-ink-2:       oklch(32% 0.014 62);
+  --color-ink:         oklch(20% 0.020 60);
+  --color-ink-deep:    oklch(16% 0.018 60);
+
+  /* Colour — the single accent */
+  --color-accent:       oklch(56% 0.17 30);
+  --color-accent-deep:  oklch(48% 0.17 30);
+  --color-accent-ink:   oklch(99% 0.005 70);
+  --color-focus:        oklch(50% 0.18 30);
+  --color-warm-cream:   oklch(84% 0.05 70);
+  --color-steel-light:  oklch(80% 0.012 70);
+
+  /* Legacy semantic aliases — keep existing utility classes token-backed */
+  --color-graphite:      var(--color-paper-2);
+  --color-graphite-soft: var(--color-paper-3);
+  --color-graphite-line: var(--color-rule);
+  --color-signal:        var(--color-accent);
+  --color-signal-deep:   var(--color-accent-deep);
+  --color-signal-ink:    var(--color-accent-deep);
+  --color-amber:         var(--color-warm-cream);
+  --color-paper-line:    var(--color-rule);
+  --color-paper-bright:  var(--color-paper);
+  --color-steel:         var(--color-steel-light);
+  --color-steel-ink:     var(--color-muted);
+
+  /* Type — Geist for display + body; mono is the records register only */
+  --font-display: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-body:    var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-sans:    var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --display-weight: 600;
+  --tracking-display: -0.025em;
+  --tracking-label: 0.12em;
+
+  /* Fluid type — major-third steps, clamp caps at 5.25rem */
+  --text-xs:      0.75rem;
+  --text-sm:      0.875rem;
+  --text-md:      1.125rem;
+  --text-lg:      1.375rem;
+  --text-xl:      1.75rem;
+  --text-2xl:     2.25rem;
+  --text-lede:    clamp(1.0625rem, 0.4vw + 1rem, 1.3125rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-h1:      clamp(2.25rem, 4vw + 0.75rem, 3.75rem);
+  --text-h2:      clamp(1.75rem, 2.5vw + 0.75rem, 2.75rem);
+  --text-h3:      clamp(1.25rem, 1.2vw + 0.85rem, 1.75rem);
+  --text-h4:      clamp(1.0625rem, 0.6vw + 0.9rem, 1.25rem);
+  --text-label:   0.6875rem;
+
+  /* Spacing — 4pt scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  /* Lines, radius, motion */
+  --rule-hair: 1px;
+  --rule-fine: 2px;
+  --radius-card: 14px;
+  --radius-control: 999px;
+  --radius-pill: 999px;
+
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long:  420ms;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+}
