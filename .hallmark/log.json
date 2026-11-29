@@ -3,15 +3,37 @@
     "date": "2026-11-28",
     "scope": "app",
     "genre": "modern-minimal",
-    "macrostructure": "Bento Grid · Workbench · Long Document",
-    "theme": "Coral",
-    "enrichment": "E2 tinted public-domain US outline (existing asset family)",
-    "nav": "N1b",
-    "footer": "Ft1",
+    "macrostructure": "Stage & Narrative Workflow · Workbench · Long Document",
+    "theme": "Dusk",
+    "source": "https://www.usehallmark.com/themes/dusk/",
+    "enrichment": "Tier-A CSS dusk/fog/scrim stage + Tier-B local SVG estuary close band and retinted public-domain US outline",
+    "nav": "dark glass (owner logo constraint)",
+    "footer": "Ft1 close band",
     "designSystem": "design.md",
-    "brief": "KVN Transport Inc — whole-site redesign from vague dark/red design to a concrete warm paper + coral + Geist system",
-    "preEmitCritique": "P5 H4 E5 S4 R5 V4",
+    "brief": "Whole-site restyle from Coral to the requested Dusk theme; routes, verified FMCSA facts, forms, analytics, logo and a11y scripts preserved",
+    "preEmitCritique": "P5 H5 E5 S5 R5 V5",
     "contrast": "pass (40-41)",
-    "slop": "pass (42-45, 46-49, 50-57)"
+    "slop": "pass (42-45, 46-49, 50-57)",
+    "validation": "lint + build pass; layout 72/72; motion 8/8; a11y 0 violations; SEO 0 failures; form 13/13; Lighthouse 100/100/100/100"
+  },
+  {
+    "date": "2026-11-29",
+    "scope": "content",
+    "designSystem": "design.md — Carbon Freight Command",
+    "brief": "Audit against US carrier sites (J.B. Hunt, Schneider, Werner, C.R. England, Prime, Landstar, CAST, Truline, Ergon) and keep only typical carrier content",
+    "removed": "Religious/cultural motto copy; invented interstate corridors, states, lanes and coordinates; internal desk/HQ claims; absolute speed and performance promises; visible legal draft and form prototype notices",
+    "preserved": "All routes, verified FMCSA facts, forms, analytics, logo, a11y scripts, and motion gates",
+    "validation": "lint + build pass; layout 72/72; motion 8/8; a11y 0 violations; SEO 0 failures; form 13/13; Lighthouse 100/100/100/100"
+  },
+  {
+    "date": "2026-11-29",
+    "scope": "visual",
+    "designSystem": "design.md — Carbon Freight Command",
+    "source": "https://21st.dev/community/gradients",
+    "brief": "Recreate the Oceanic Shimmer / Layered Tide CSS gradient on full-bleed stage backdrops",
+    "palette": "Foam #EAF7FB @ 0%, Sky blue #7FC6E6 @ 33%, Cobalt #2E7CC0 @ 67%, Navy #123A6B @ 100%",
+    "implementation": "Reusable .oceanic-shimmer class applied through .stage__ground--oceanic; four elliptical radial-gradient layers plus fractal-noise overlay; existing dark scrim preserves AA headline contrast",
+    "preserved": "All routes, verified FMCSA facts, forms, analytics, logo, a11y scripts, and motion gates",
+    "validation": "lint + build pass; layout 72/72; motion 8/8; a11y 0 violations; SEO 0 failures; form 13/13; Lighthouse 100/100/100/100"
   }
 ]

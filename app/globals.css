@@ -1,123 +1,149 @@
 @import "tailwindcss";
 @import "../tokens.css";
 
-/* ==================================================================
-   DESIGN TOKENS
-   Palette, type scale, motion easing. Everything else builds on these.
-   Contrast: every text pair below is checked for WCAG AA (4.5:1 body).
-   ================================================================== */
-
 @theme {
-  /* --- Utility tokens --- */
-  --color-white: #ffffff; /* named so bg-white/text-white stay token-backed */
+  --color-white:        oklch(100%  0     0);
+  --color-ink:          oklch(97%   0.004 85);
+  --color-ink-2:        oklch(87%   0.007 255);
+  --color-ink-deep:     oklch(6%    0.008 255);
+  --color-muted:        oklch(71%   0.012 255);
+  --color-paper:        oklch(11.5% 0.008 255);
+  --color-paper-2:      oklch(15.5% 0.010 255);
+  --color-paper-3:      oklch(20%   0.012 255);
+  --color-paper-bright: oklch(15.5% 0.010 255);
+  --color-paper-line:   oklch(27%   0.012 255);
+  --color-graphite:     oklch(15.5% 0.010 255);
+  --color-graphite-soft:oklch(20%   0.012 255);
+  --color-graphite-line:oklch(27%   0.012 255);
+  --color-rule:         oklch(27%   0.012 255);
+  --color-rule-2:       oklch(36%   0.014 255);
+  --color-signal:       oklch(63%   0.21  26);
+  --color-signal-deep:  oklch(53%   0.215 26);
+  --color-signal-ink:   oklch(63%   0.21  26);
+  --color-amber:        oklch(80%   0.145 75);
+  --color-steel:        oklch(71%   0.012 255);
+  --color-steel-ink:    oklch(71%   0.012 255);
+  --color-focus:        oklch(80%   0.145 75);
+  --color-accent:       oklch(53%   0.215 26);
+  --color-accent-hi:    oklch(63%   0.21  26);
+  --color-accent-2:     oklch(80%   0.145 75);
+  --color-accent-deep:  oklch(47%   0.20  26);
+  --color-accent-soft:  oklch(93%   0.035 26);
+  --color-dusk:         oklch(63%   0.21  26);
+  --color-fog:          oklch(14%   0.010 255);
+  --color-day-ink:      oklch(15%   0.012 255);
+  --color-day-muted:    oklch(42%   0.014 255);
+  --color-well:         oklch(96.2% 0.004 85);
+  --color-well-2:       oklch(92.5% 0.006 85);
+  --color-well-ink:     oklch(15%   0.012 255);
+  --color-well-muted:   oklch(42%   0.014 255);
+  --color-well-rule:    oklch(85%   0.008 85);
+  --color-card:         oklch(99.5% 0.002 85);
+  --color-error:        oklch(68%   0.20  25);
+  --color-success:      oklch(76%   0.14  158);
 
-  /* --- Surfaces (dark) --- */
-  --color-ink: #0b0c0f; /* primary dark */
-  --color-ink-deep: #060709; /* darker shade for the hero */
-  --color-graphite: #16181d; /* raised surfaces */
-  --color-graphite-soft: #1e2127; /* hover surfaces */
-  --color-graphite-line: #23262d; /* hairline rules on dark */
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 
-  /* --- Accent --- */
-  --color-signal: #d7261e; /* brand red — CTAs, emphasis, sparingly */
-  --color-signal-deep: #b71f19; /* pressed / hover */
-  --color-signal-ink: #b71f19; /* text on Paper — darker for WCAG AA */
-  --color-amber: #f2b33d; /* road-line details, focus ring */
+  --text-xs:     0.8125rem;
+  --text-sm:     0.875rem;
+  --text-md:     1rem;
+  --text-lg:     1.125rem;
+  --text-xl:     1.5rem;
+  --text-2xl:    1.875rem;
+  --text-3xl:    2.375rem;
+  --text-display: clamp(2.5rem, 3.6vw + 1rem, 4.75rem);
+  --text-section: clamp(1.95rem, 1.8vw + 1.15rem, 3rem);
+  --text-title:   clamp(1.125rem, 0.45vw + 1rem, 1.375rem);
+  --text-lede:    clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+  --text-h1:      clamp(2.25rem, 3vw + 1rem, 3.75rem);
+  --text-h2:      var(--text-section);
+  --text-h3:      var(--text-title);
+  --text-h4:      1.0625rem;
+  --text-label:   0.75rem;
 
-  /* --- Surfaces (light) --- */
-  --color-paper: #f4f1ea; /* warm light sections */
-  --color-paper-bright: #fbfaf7;
-  --color-paper-line: #ddd8cc; /* hairline rules on light */
-
-  /* --- Text --- */
-  --color-steel: #9aa0aa; /* secondary text on dark — 7.4:1 */
-  --color-steel-ink: #565c65; /* secondary text on light — 5.9:1 */
-
-  /* --- Type families (set by next/font) --- */
-  --font-display: var(--font-archivo), "Helvetica Neue", system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-
-  /* --- Fluid type scale (clamp: mobile floor → desktop ceiling) --- */
-  --text-display: clamp(2.75rem, 6.5vw + 1rem, 6.5rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.03em;
-
-  --text-h1: clamp(2.25rem, 4vw + 1rem, 4.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.028em;
   --text-h1--line-height: 1.02;
-  --text-h1--letter-spacing: -0.02em;
-
-  --text-h2: clamp(1.75rem, 2.5vw + 1rem, 3.25rem);
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.02em;
-
-  --text-h3: clamp(1.375rem, 1.2vw + 1rem, 2rem);
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.01em;
-
-  --text-h4: clamp(1.125rem, 0.6vw + 1rem, 1.375rem);
-  --text-h4--line-height: 1.35;
-
-  --text-lede: clamp(1.0625rem, 0.4vw + 1rem, 1.3125rem);
-  --text-lede--line-height: 1.6;
-
-  --text-label: 0.75rem;
-  --text-label--line-height: 1.4;
+  --text-h1--letter-spacing: -0.026em;
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.024em;
+  --text-h3--line-height: 1.18;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lede--line-height: 1.5;
   --text-label--letter-spacing: 0.14em;
 
-  /* --- Motion easing (mirrored in lib/motion.ts) --- */
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card:    16px;
+  --radius-inner:   10px;
+  --radius-control: 10px;
+  --radius-pill:    999px;
 
-  /* --- Corners: consistent, restrained --- */
-  --radius-card: 2px;
-  --radius-control: 2px;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* ==================================================================
-   BASE
+   BASE — obsidian paper, bone type, engineered rules
    ================================================================== */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
-  /* Never `hidden` — clip keeps sticky/anchor behaviour intact. */
   overflow-x: clip;
+  scrollbar-color: var(--color-rule-2) var(--color-paper);
+  scroll-padding-top: var(--section-gap-s);
 }
 
 body {
   overflow-x: clip;
-  background-color: var(--color-ink);
-  color: var(--color-paper);
-  font-family: var(--font-sans);
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-accent-hi);
 }
 
-/* Long words in display headings wrap instead of overflowing narrow screens. */
-h1,
-h2,
-h3 {
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
   overflow-wrap: anywhere;
   min-width: 0;
+  text-wrap: balance;
 }
+
+h1 { max-width: 18ch; }
+h2 { max-width: 28ch; }
+h3 { max-width: 38ch; line-height: 1.2; }
+
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
 
 ::selection {
-  background-color: var(--color-signal);
+  background-color: color-mix(in oklab, var(--color-accent-hi) 32%, transparent);
   color: var(--color-white);
 }
-
-:focus-visible {
-  outline: 2px solid var(--color-amber);
-  outline-offset: 3px;
-}
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* ==================================================================
-   REUSABLE DETAIL CLASSES
-   The small things that make the site feel designed.
+   UTILITY & TELEMETRY TYPOGRAPHY
    ================================================================== */
 
-/* Screen-reader-only, visible on focus (skip link). */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -130,47 +156,76 @@ h3 {
   border: 0;
 }
 
-/* Dashed road-lane divider between sections. */
+.brand-lockup { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.brand-lockup::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent-hi), var(--color-accent-2));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent-hi) 22%, transparent);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+}
+
+.record {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 .lane-divider {
-  height: 2px;
+  height: 1px;
+  opacity: 0.55;
   background-image: repeating-linear-gradient(
     to right,
-    currentColor 0 28px,
-    transparent 28px 56px
+    currentColor 0 18px,
+    transparent 18px 28px
   );
-  opacity: 0.35;
 }
 
-/* Lenis smooth-scroll helpers (only active when the runtime starts Lenis). */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+/* Subtle architectural coordinate grid for dark telemetry canvases */
+.telemetry-grid {
+  background-image:
+    linear-gradient(to right, oklch(100% 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(100% 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Page fade — CSS-only, so it also works without JS. */
-@keyframes page-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* ==================================================================
+   OCEANIC SHIMMER — 21st.dev "Layered Tide" CSS approximation
+   Horizontally elongated soft waves stacked by each colour's `pos`.
+   Apply `.oceanic-shimmer` to any full-bleed element.
+   ================================================================== */
+.oceanic-shimmer,
+.stage__ground--oceanic {
+  background-color: #123A6B;
+  background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.215'/></svg>"),
+    radial-gradient(150% 48.4% at 41.58% 6%, rgba(234, 247, 251, 0.92) 0%, rgba(234, 247, 251, 0.7764800000000001) 13.25%, rgba(234, 247, 251, 0.46) 26.5%, rgba(234, 247, 251, 0.14352) 39.75%, rgba(234, 247, 251, 0) 53%),
+    radial-gradient(150% 48.4% at 42.42% 33%, rgba(127, 198, 230, 0.92) 0%, rgba(127, 198, 230, 0.7764800000000001) 13.25%, rgba(127, 198, 230, 0.46) 26.5%, rgba(127, 198, 230, 0.14352) 39.75%, rgba(127, 198, 230, 0) 53%),
+    radial-gradient(150% 48.4% at 51.19% 67%, rgba(46, 124, 192, 0.92) 0%, rgba(46, 124, 192, 0.7764800000000001) 13.25%, rgba(46, 124, 192, 0.46) 26.5%, rgba(46, 124, 192, 0.14352) 39.75%, rgba(46, 124, 192, 0) 53%),
+    radial-gradient(150% 48.4% at 53.67% 94%, rgba(18, 58, 107, 0.92) 0%, rgba(18, 58, 107, 0.7764800000000001) 13.25%, rgba(18, 58, 107, 0.46) 26.5%, rgba(18, 58, 107, 0.14352) 39.75%, rgba(18, 58, 107, 0) 53%);
+  background-size: 120px 120px, auto, auto, auto, auto;
+  background-blend-mode: overlay, normal, normal, normal, normal;
 }
 
-main {
-  animation: page-fade-in 400ms var(--ease-out-quart) both;
-}
+/* Lenis smooth-scroll helpers */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
-/* Skip link — visually hidden until focused, then pinned top-left. */
+/* Skip link */
 .skip-link {
   position: absolute;
   width: 1px;
@@ -182,312 +237,442 @@ main {
   white-space: nowrap;
   border: 0;
 }
-
 .skip-link:focus {
   position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 100;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: var(--z-toast);
   width: auto;
   height: auto;
   clip-path: none;
   margin: 0;
-  padding: 12px 16px;
-  background-color: var(--color-amber);
-  color: var(--color-ink);
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
   font-weight: 600;
   text-decoration: none;
-  border-radius: 2px;
-}
-
-/* Small mono data label: "USDOT 3530636", section numbers. */
-.label {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  line-height: var(--text-label--line-height);
-  letter-spacing: var(--text-label--letter-spacing);
-  text-transform: uppercase;
-}
-
-/* Archivo's width axis — wide for display headings, condensed for tight spaces. */
-.wide {
-  font-variation-settings: "wdth" 112;
-}
-
-.condensed {
-  font-variation-settings: "wdth" 88;
-}
-
-/* Subtle film grain over the whole page. */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  border-radius: var(--radius-pill);
 }
 
 /* ==================================================================
-   REDUCED MOTION — replace movement with simple fades everywhere.
-   Lenis is disabled in JS when this media query matches.
+   SURFACES — smoked obsidian glass, 3D tilt cards, bone day wells
    ================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  box-shadow: var(--glass-hi), var(--shadow-card);
 }
+
+.card {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-hi), var(--shadow-card);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+}
+
+.surface-well {
+  --color-paper:       var(--color-well);
+  --color-paper-2:     var(--color-well-2);
+  --color-paper-3:     var(--color-well-2);
+  --color-paper-line:  var(--color-well-rule);
+  --color-ink:         var(--color-well-ink);
+  --color-ink-2:       var(--color-well-ink);
+  --color-muted:       var(--color-well-muted);
+  --color-steel:       var(--color-well-muted);
+  --color-steel-ink:   var(--color-well-muted);
+  --color-rule:        var(--color-well-rule);
+  --color-rule-2:      var(--color-well-muted);
+  --color-graphite:    var(--color-well-2);
+  --color-graphite-soft: var(--color-well-2);
+  --color-signal-ink:  var(--color-accent-deep);
+  --color-amber:       var(--color-accent-deep);
+  --color-accent-2:    var(--color-accent-deep);
+  --color-white:       var(--color-well-ink);
+  background: radial-gradient(120% 90% at 30% 0%, var(--color-well), var(--color-well-2));
+  color: var(--color-well-ink);
+}
+.surface-well .card {
+  background: var(--color-card);
+  border-color: var(--color-well-rule);
+  box-shadow:
+    0 1px 0 oklch(100% 0 0) inset,
+    0 0 0 1px color-mix(in oklab, var(--color-shade) 5%, transparent),
+    0 22px 44px -20px color-mix(in oklab, var(--color-shade) 24%, transparent);
+}
+.surface-well .control {
+  background-color: var(--color-card);
+  color: var(--color-well-ink);
+  border-color: var(--color-well-rule);
+}
+.surface-well .control::placeholder { color: var(--color-well-muted); }
+.surface-well .helper { color: var(--color-accent-deep); }
 
 /* ==================================================================
-   HALLMARK · design.md / Coral / modern-minimal
-   Locked system for this app. Earlier rules above stay in place; these
-   declarations are the active project tokens and base rules.
+   CONTROLS — signal crimson primary pill, precision ghost secondary
    ================================================================== */
-
-/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4
- * Hallmark · genre: modern-minimal · macrostructure: Bento Grid / Workbench /
- * Long Document · design-system: design.md · designed-as-app · theme: Coral
- * nav: N1b · footer: Ft1 · contrast: pass (40–41) · slop: pass (42–45, 46–49, 50–57)
- */
-
-@theme {
-  --color-white: oklch(99% 0.005 70);
-  --color-ink: oklch(20% 0.020 60);
-  --color-ink-deep: oklch(16% 0.018 60);
-  --color-graphite: oklch(94% 0.012 68);
-  --color-graphite-soft: oklch(90% 0.014 66);
-  --color-graphite-line: oklch(86% 0.012 70);
-  --color-rule-2: oklch(75% 0.014 68);
-  --color-focus: oklch(50% 0.180 30);
-  --color-signal: oklch(56% 0.170 30);
-  --color-signal-deep: oklch(48% 0.170 30);
-  --color-signal-ink: oklch(48% 0.170 30);
-  --color-amber: oklch(84% 0.050 70);
-  --color-paper: oklch(97% 0.008 70);
-  --color-paper-2: oklch(94% 0.012 68);
-  --color-paper-3: oklch(90% 0.014 66);
-  --color-paper-bright: oklch(99% 0.005 70);
-  --color-paper-line: oklch(86% 0.012 70);
-  --color-rule: oklch(86% 0.012 70);
-  --color-steel: oklch(80% 0.012 70);
-  --color-steel-ink: oklch(48% 0.012 65);
-
-  --font-display: var(--font-geist), "Geist", system-ui, sans-serif;
-  --font-body: var(--font-geist), "Geist", system-ui, sans-serif;
-  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
-
-  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.025em;
-  --text-h1: clamp(2.25rem, 4vw + 0.75rem, 3.75rem);
-  --text-h1--line-height: 1.05;
-  --text-h1--letter-spacing: -0.025em;
-  --text-h2: clamp(1.75rem, 2.5vw + 0.75rem, 2.75rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.020em;
-  --text-h3: clamp(1.25rem, 1.2vw + 0.85rem, 1.75rem);
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.015em;
-  --text-h4: clamp(1.0625rem, 0.6vw + 0.9rem, 1.25rem);
-  --text-h4--line-height: 1.35;
-  --text-lede--line-height: 1.55;
-  --text-label: 0.6875rem;
-  --text-label--letter-spacing: 0.12em;
-
-  --radius-card: 14px;
-  --radius-control: 14px;
-  --radius-pill: 999px;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 200ms;
-}
-
-html {
-  scroll-behavior: auto;
-}
-
-body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-}
-
-::selection {
-  background-color: var(--color-signal);
-  color: var(--color-white);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-
-/* Eyebrows are Geist, not mono. Mono is reserved for record numbers. */
-.label {
-  font-family: var(--font-display);
-  font-size: var(--text-label);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: var(--text-label--letter-spacing);
-  text-transform: uppercase;
-}
-
-.record {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The earlier variable-width Geist predecessor had a width axis; Geist does
-   not. Neutralise the old classes so no stale markup can shift tracking. */
-.wide,
-.condensed {
-  font-variation-settings: normal;
-}
-
-/* No film grain, no page-entry fade. One 180 ms crossfade on interaction. */
-.grain {
-  display: none;
-}
-
-main {
-  animation: none;
-}
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-xs);
   min-height: 48px;
-  padding-inline: 1.5rem;
+  padding-inline: var(--space-lg);
   border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition-property: opacity, background-color, border-color, color;
-  transition-duration: 180ms;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--dur-short);
   transition-timing-function: var(--ease-out);
 }
 
-.btn:hover {
-  opacity: 0.86;
-}
-
-.btn:active {
-  opacity: 1;
-}
-
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
 .btn-primary {
-  background-color: var(--color-signal);
-  color: var(--color-white);
-  border: 1px solid var(--color-signal);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 1px solid color-mix(in oklab, var(--color-accent-hi) 70%, var(--color-accent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-white) 28%, transparent),
+    0 10px 28px -10px color-mix(in oklab, var(--color-accent) 65%, transparent);
 }
-
 .btn-primary:hover {
-  background-color: var(--color-signal-deep);
-  border-color: var(--color-signal-deep);
+  background-color: var(--color-accent-lo);
+  border-color: var(--color-accent-hi);
 }
-
-.btn-primary:focus-visible {
-  outline-color: var(--color-white);
-}
+.btn-primary:focus-visible { outline-color: var(--color-focus); }
 
 .btn-secondary {
-  background-color: transparent;
-  color: inherit;
-  border: 1px solid currentColor;
+  background-color: color-mix(in oklab, var(--color-white) 4%, transparent);
+  color: var(--color-ink);
+  border: 1px solid oklch(100% 0 0 / 0.16);
+}
+.btn-secondary:hover {
+  background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+  border-color: oklch(100% 0 0 / 0.28);
 }
 
-.card {
-  background-color: var(--color-paper-bright);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-card);
+.surface-well .btn-secondary {
+  color: var(--color-well-ink);
+  border-color: var(--color-well-rule);
+  background-color: color-mix(in oklab, var(--color-well-ink) 3%, transparent);
+}
+.surface-well .btn-secondary:hover {
+  background-color: color-mix(in oklab, var(--color-well-ink) 7%, transparent);
 }
 
-/* Inputs: 1px border in every state; focus is an outline, never a width shift. */
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; opacity: 0.55; }
+
 .control {
   width: 100%;
   min-height: 48px;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-control);
-  background-color: var(--color-paper-bright);
+  background-color: color-mix(in oklab, var(--color-white) 4%, transparent);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 1rem;
   outline: 2px solid transparent;
   outline-offset: 1px;
   transition-property: border-color, background-color, outline-color;
-  transition-duration: 180ms;
+  transition-duration: var(--dur-short);
   transition-timing-function: var(--ease-out);
 }
-
-.control::placeholder {
-  color: var(--color-steel-ink);
-}
-
-.control:hover {
-  border-color: var(--color-rule-2);
-}
-
-.control:focus,
-.control:focus-visible {
-  border-color: var(--color-rule-2);
-  outline-color: var(--color-focus);
-}
-
-.control[aria-invalid="true"] {
-  border-color: var(--color-signal-ink);
-}
-
-.control:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
+.control::placeholder { color: var(--color-muted); }
+.control:hover { border-color: var(--color-rule-2); }
+.control:focus, .control:focus-visible { border-color: var(--color-rule-2); outline-color: var(--color-focus); }
+.control[aria-invalid="true"] { border-color: var(--color-error); }
+.control:disabled { cursor: not-allowed; opacity: 0.55; }
 
 .helper {
   min-height: 1.25rem;
   margin-top: 0.5rem;
   font-size: 0.875rem;
-  color: var(--color-signal-ink);
+  color: var(--color-accent-2);
 }
 
-.lane-divider {
-  height: 1px;
-  opacity: 0.8;
-  background-image: repeating-linear-gradient(
-    to right,
-    currentColor 0 18px,
-    transparent 18px 26px
-  );
-}
+/* ==================================================================
+   HERO & INNER STAGE — obsidian command canvas + 3D backdrop
+   ================================================================== */
 
-/* Skip link inherits the one accent and the pill shape. */
-.skip-link:focus {
-  background-color: var(--color-signal);
-  color: var(--color-white);
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+.stage__ground { position: absolute; inset: 0; z-index: -2; }
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--color-paper) 92%, transparent) 0%,
+      color-mix(in oklab, var(--color-paper) 72%, transparent) 46%,
+      color-mix(in oklab, var(--color-paper) 34%, transparent) 100%),
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--color-paper) 15%, transparent) 0%,
+      color-mix(in oklab, var(--color-paper) 0%, transparent) 55%,
+      var(--color-paper) 99%);
+}
+.stage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5.5fr);
+  gap: var(--space-xl);
+  align-items: center;
+  min-height: calc(100svh - 80px);
+  min-height: min(calc(100svh - 80px), 920px);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+.stage--inner .stage__grid {
+  min-height: 0;
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+}
+.stage--inner h1 { max-width: 15ch; }
+.stage__grid--solo { grid-template-columns: minmax(0, 1fr); }
+.stage__grid--solo .stage__text { max-width: 50rem; }
+.stage__text { position: relative; z-index: 2; }
+.stage__kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
+  border: 1px solid oklch(100% 0 0 / 0.12);
+  background: oklch(18% 0.012 255 / 0.65);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+.stage__kicker .record { color: var(--color-accent-2); }
+.stage__kicker .sep { color: var(--color-muted); }
+.stage h1 { max-width: 14ch; }
+.stage .lead { max-width: 44ch; color: var(--color-ink-2); }
+.stage__foot {
+  border-top: 1px solid var(--color-rule);
+  background-color: color-mix(in oklab, var(--color-paper) 82%, transparent);
+}
+
+.run {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  padding: var(--space-lg);
+  justify-self: end;
+}
+.run__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+.run__title { font: 600 1.0625rem/1.3 var(--font-display); color: var(--color-ink); }
+.run__meta { margin-top: var(--space-3xs); font-size: var(--text-xs); color: var(--color-muted); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 30px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: oklch(100% 0 0 / 0.06);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.10);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-success) 24%, transparent);
+  flex: none;
+}
+
+.accts { list-style: none; margin: 0; padding: 0; }
+.run dl .acct { grid-template-columns: minmax(0, 1fr) auto; }
+.acct {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid oklch(100% 0 0 / 0.08);
+}
+.acct__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: oklch(100% 0 0 / 0.05);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.10);
+  font: 500 0.75rem/1 var(--font-mono);
+  color: var(--color-ink-2);
+}
+.acct__name { display: flex; flex-direction: column; font-size: 0.9375rem; font-weight: 500; min-width: 0; color: var(--color-ink); }
+.acct__sub { font-size: var(--text-xs); font-weight: 400; color: var(--color-muted); }
+.acct__state { font-size: var(--text-xs); color: var(--color-ink); white-space: nowrap; }
+.acct.is-open .acct__state { color: var(--color-accent-2); }
+
+.run__flag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  min-height: 46px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-inner);
+  background: color-mix(in oklab, var(--color-accent-2) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-2) 28%, transparent);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.run__flag:hover { background: color-mix(in oklab, var(--color-accent-2) 18%, transparent); }
+.run__flag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent-2) 20%, transparent);
+  flex: none;
+}
+.run__flag-go { margin-left: auto; font-weight: 600; color: var(--color-accent-2); white-space: nowrap; }
+
+/* ==================================================================
+   WORKFLOW TOUR, TALLY, CLOSE BAND, 3D PERSPECTIVE
+   ================================================================== */
+
+.tour-pane { width: min(100%, 600px); padding: var(--space-xl); justify-self: end; }
+.tour-list { border-top: 1px solid var(--color-rule); }
+.tour-summary {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
+  align-items: start;
+  gap: var(--space-md);
+  min-height: 60px;
+  padding: var(--space-md) 0;
+  cursor: pointer;
+  color: var(--color-muted);
+  transition: color var(--dur-short) var(--ease-out);
+}
+.tour-summary:hover { color: var(--color-ink); }
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-rule-2);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.tour-summary[aria-selected="true"] .tour-dot {
+  background: var(--color-accent-hi);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent-hi) 24%, transparent);
+}
+
+.tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; gap: var(--space-lg); }
+.tally > div {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-paper-3) 45%, transparent);
+  min-width: 0;
+}
+.tally dt { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.tally dd { margin: var(--space-sm) 0 0; font: 600 clamp(1.75rem, 1.3vw + 1.15rem, 2.5rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
+
+.perspective-stage {
+  perspective: 1400px;
+}
+.corridor-3d-plane {
+  transform: rotateX(16deg) rotateZ(-1.5deg);
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--ease-out);
+}
+.corridor-3d-plane:hover {
+  transform: rotateX(10deg) rotateZ(0deg);
+}
+
+.close-band { position: relative; isolation: isolate; overflow: hidden; }
+.close-band__ground { position: absolute; inset: 0; z-index: -2; }
+.close-band__ground--estuary {
+  background:
+    radial-gradient(circle at 78% 34%, color-mix(in oklab, var(--color-accent) 20%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 20% 80%, color-mix(in oklab, var(--color-accent-2) 12%, transparent) 0%, transparent 50%),
+    linear-gradient(180deg, var(--color-paper-2) 0%, var(--color-paper) 100%);
+}
+.close-band__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom,
+      var(--color-paper) 0%,
+      color-mix(in oklab, var(--color-paper) 20%, transparent) 30%,
+      color-mix(in oklab, var(--color-paper) 20%, transparent) 72%,
+      var(--color-paper) 100%);
+}
+.book { max-width: 540px; padding: var(--space-xl); }
+
+/* ==================================================================
+   RESPONSIVE + REDUCED MOTION
+   ================================================================== */
+
+@media (max-width: 64rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+  .stage__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; }
+  .run, .tour-pane { justify-self: stretch; width: 100%; }
+  .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corridor-3d-plane { transform: rotateX(8deg); }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+  }
+  .tally { grid-template-columns: minmax(0, 1fr); }
+  .acct { grid-template-columns: 30px minmax(0, 1fr); }
+  .acct__state { grid-column: 2; }
+  .corridor-3d-plane { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .corridor-3d-plane, .corridor-3d-plane:hover { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

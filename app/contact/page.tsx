@@ -3,13 +3,14 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { ConfirmGuard } from "@/components/shared/confirm-guard";
 import { ContactForm } from "@/components/forms/contact-form";
+import { CopyCredential } from "@/components/shared/copy-credential";
 import { buildMailto } from "@/lib/contact";
 import { operations, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact KVN Transport Inc in Lodi, California — phone (209) 328-0212, email, and USDOT 3530636. For freight brokers and professional drivers.",
+    "Contact KVN Transport Inc in Lodi, California — phone (209) 328-0212, email, and USDOT 3530636. For freight brokers, shippers, and professional drivers.",
   alternates: { canonical: "/contact" },
 };
 
@@ -27,60 +28,67 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        label="08 — Contact"
-        title="Reach the desk."
-        lede="Call for a same-day answer on a load, or email for paperwork. Every number and address on this page comes from the company's public FMCSA record."
+        label="08 — Contact Dispatch & Compliance"
+        title="Reach the desk directly."
+        lede="Call with load questions or send lane details and carrier onboarding requests by email."
         facts={[
           { label: "Phone", value: site.phone.display },
           { label: "USDOT", value: site.usdot },
-          { label: "MC", value: site.mc },
+          { label: "MC", value: `MC-${site.mc}` },
         ]}
       />
 
-      <section aria-labelledby="contact-channels-heading" className="bg-graphite text-ink">
+      <section aria-labelledby="contact-channels-heading" className="bg-paper-2 text-ink">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="label text-signal-ink">Direct</p>
+            <p className="label text-amber">Direct Channels</p>
             <h2
               id="contact-channels-heading"
               className="mt-4 font-display text-h2 font-semibold tracking-tight text-ink"
             >
-              Three ways in.
+              Phone, email &amp; Lodi address.
             </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-2">
+              Copy verified numbers or reach the desk directly below.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <CopyCredential value={`USDOT ${site.usdot}`} label="USDOT" />
+              <CopyCredential value={`MC-${site.mc}`} label="MC" />
+            </div>
           </div>
 
           <div className="flex flex-col gap-4 lg:col-span-7 lg:col-start-6">
             <a
               href={`tel:${site.phone.href}`}
-              className="card flex min-h-24 items-center gap-5 p-7 transition-opacity duration-150 hover:opacity-90"
+              className="card flex min-h-24 items-center gap-5 p-7 transition-colors duration-150 hover:border-amber/50"
             >
-              <Phone className="h-5 w-5 shrink-0 text-signal-ink" aria-hidden />
+              <Phone className="h-5 w-5 shrink-0 text-amber" aria-hidden />
               <span>
-                <span className="label block text-steel-ink">Call</span>
+                <span className="label block text-muted">Call Dispatch</span>
                 <span className="record text-lg text-ink">{site.phone.display}</span>
               </span>
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="card flex min-h-24 items-center gap-5 p-7 transition-opacity duration-150 hover:opacity-90"
+              className="card flex min-h-24 items-center gap-5 p-7 transition-colors duration-150 hover:border-amber/50"
             >
-              <Mail className="h-5 w-5 shrink-0 text-signal-ink" aria-hidden />
+              <Mail className="h-5 w-5 shrink-0 text-amber" aria-hidden />
               <span className="min-w-0">
-                <span className="label block text-steel-ink">Email</span>
+                <span className="label block text-muted">Email</span>
                 <span className="record block break-all text-lg text-ink">{site.email}</span>
               </span>
             </a>
             <div className="card flex min-h-24 items-center gap-5 p-7">
-              <MapPin className="h-5 w-5 shrink-0 text-signal-ink" aria-hidden />
+              <MapPin className="h-5 w-5 shrink-0 text-amber" aria-hidden />
               <span>
-                <span className="label block text-steel-ink">Principal place of business</span>
+                <span className="label block text-muted">Principal place of business</span>
                 <span className="text-ink">{site.address.display}</span>
               </span>
             </div>
             <ConfirmGuard fact={operations.businessHours}>
               {(hours) => (
                 <div className="card flex min-h-24 items-center gap-5 p-7">
-                  <span className="label text-steel-ink">Hours</span>
+                  <span className="label text-muted">Hours</span>
                   <span className="text-ink">{hours}</span>
                 </div>
               )}
@@ -89,19 +97,19 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section aria-labelledby="contact-form-heading" className="bg-paper text-ink">
+      <section aria-labelledby="contact-form-heading" className="surface-well">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="label text-signal-ink">Write to the desk</p>
+            <p className="label text-accent-deep">Write to the desk</p>
             <h2
               id="contact-form-heading"
               className="mt-4 font-display text-h2 font-semibold tracking-tight text-ink"
             >
-              Send a note.
+              Send a load or setup inquiry.
             </h2>
-            <p className="mt-5 text-steel-ink">
-              Use the form for a load, onboarding paperwork or a driving question.
-              Phone is faster when a load is already moving.
+            <p className="mt-5 text-muted">
+              Include origin, destination, dates, and commodity for freight quotes, or send
+              broker onboarding questions. Call directly if a truck is already in transit.
             </p>
           </div>
 

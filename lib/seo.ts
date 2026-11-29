@@ -5,7 +5,7 @@ import { licensingInsuranceUrl, saferUrl } from "@/lib/fmcsa";
 export const siteUrl = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
 export const siteDescription =
-  "KVN Transport Inc is a US for-hire motor carrier running interstate general freight — USDOT 3530636, MC-1175265, Lodi, California. Dispatch, track & trace, safety & compliance and road service.";
+  "KVN Transport Inc is a US for-hire motor carrier hauling interstate general freight — USDOT 3530636, MC-1175265, Lodi, California.";
 
 /** Pages that are public and intended for search engines. */
 export const publicRoutes = [
@@ -22,11 +22,10 @@ export const publicRoutes = [
 ] as const;
 
 /** Fixed so builds are reproducible; update when site content changes materially. */
-export const lastModified = new Date("2026-11-28T00:00:00.000Z");
+export const lastModified = new Date("2026-11-29T00:00:00.000Z");
 
 /**
  * Escapes `<` so a value can never close the surrounding <script> tag.
- * The official Next.js JSON-LD guide recommends this minimal sanitisation.
  */
 function serializeJsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");

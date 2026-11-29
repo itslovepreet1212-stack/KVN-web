@@ -10,7 +10,7 @@ export function LaneDivider({ className, tone = "dark" }: LaneDividerProps) {
   return (
     <div
       aria-hidden="true"
-      className={cn("lane-divider", tone === "dark" ? "text-white/25" : "text-paper-line", className)}
+      className={cn("lane-divider", tone === "dark" ? "text-rule-2" : "text-well-muted", className)}
     />
   );
 }

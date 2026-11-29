@@ -37,8 +37,6 @@ export const confirmed = <T>(item: Fact<T>): T | null =>
 export const site = {
   legalName: "KVN TRANSPORT INC",
   name: "KVN Transport Inc",
-  /** Logo tagline — also the three principles explained on /about. */
-  tagline: "Kirat Karo · Vand Chhako · Naam Japo",
   usdot: "3530636",
   mc: "1175265",
   address: {

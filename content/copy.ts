@@ -1,150 +1,300 @@
 /**
- * Site wording — services, process, page copy.
+ * Site wording — operational copy, services, broker workflows, compliance
+ * processes, and FAQs.
  *
- * This file holds text only. Every BUSINESS FACT lives in content/site.ts.
- * Wording rules (from agent.md): plain English, short sentences, concrete
- * verbs. No superlatives ("best", "leading", "trusted"...) and no ownership
- * or heritage descriptors ("family-owned", "independent"...).
+ * Rules:
+ *  - Every business fact lives in content/site.ts.
+ *  - Plain, direct US freight-industry English. No unverified claims,
+ *    superlatives, staff-location claims, or ownership descriptors.
+ *  - Keep to content commonly found on US carrier sites: services, authority,
+ *    safety, equipment, setup documents, load updates, contact, and careers.
  */
+
+export const heroCopy = {
+  eyebrow: "Authorized Interstate Property Carrier",
+  headlineLine1: "Interstate general freight,",
+  headlineLine2: "based in Lodi, CA.",
+  lede:
+    "KVN Transport Inc. is an authorized for-hire property carrier with 12 power units and 12 drivers on file with FMCSA. Verify our authority, request carrier setup documents, and send load details directly.",
+  primaryCta: "Book a load",
+  secondaryCta: "Verify FMCSA record",
+} as const;
+
+export const corridorOverview = {
+  eyebrow: "Service Area · Interstate Authority",
+  title: "Interstate general freight from Lodi, California.",
+  lede:
+    "KVN Transport Inc. is registered in Lodi and holds active for-hire property authority. Lane availability, equipment, and pickup windows are confirmed with dispatch for each shipment.",
+  disclaimer:
+    "FMCSA authority permits interstate general freight; it does not guarantee lane availability. Confirm pickup and delivery details per load.",
+  corridors: [
+    {
+      id: "ca-regional",
+      code: "LODI, CA",
+      name: "California & regional freight",
+      summary:
+        "General freight pickup and delivery arranged from our Lodi, California base. Send dock locations, dates, and freight details for availability.",
+      focus: "Regional general freight",
+    },
+    {
+      id: "interstate",
+      code: "INTERSTATE",
+      name: "Interstate general freight",
+      summary:
+        "Authorized for-hire property carriage across state lines under MC-1175265. Lane, rate, and appointment terms are confirmed in writing per load.",
+      focus: "Interstate authority",
+    },
+    {
+      id: "setup",
+      code: "USDOT 3530636",
+      name: "Broker setup & verification",
+      summary:
+        "Review our FMCSA records, request the W-9 and Certificate of Insurance, and send load details to dispatch.",
+      focus: "Carrier packet",
+    },
+  ],
+} as const;
 
 export const services = [
   {
     id: "dispatch",
     number: "01",
-    title: "Dispatch",
-    summary: "Finds and books the loads that fit the truck.",
-    body: "The desk searches load boards and direct broker lanes for the truck's next load, negotiates the rate, and sends the signed rate confirmation to the driver.",
+    code: "DISP-01",
+    title: "Dispatch & Rate Confirmation",
+    summary: "General freight scheduling, written rates, and appointment coordination.",
+    body: "Dispatch works with brokers and shippers to review freight details, confirm rates in writing, set pickup and delivery appointments, and provide driver and tractor information before pickup.",
+    deliverable: "Signed rate confirmation and dispatch contact",
     tasks: [
-      "Search load boards and broker lanes for the next load",
-      "Negotiate the rate, pickup window and extra charges",
-      "Send the signed rate confirmation and pickup details to the driver",
+      "Review origin, destination, weight, commodity, and appointment times",
+      "Confirm rate and accessorial terms in writing",
+      "Share driver and equipment details before pickup",
     ],
   },
   {
     id: "track-and-trace",
     number: "02",
-    title: "Track & Trace",
-    summary: "Follows every shipment from pickup to delivery.",
-    body: "Each load is tracked from the shipper's dock to the receiver's, and the broker gets updates at the interval agreed at booking.",
+    code: "TRAC-02",
+    title: "Load Status & Tracking",
+    summary: "Pickup, transit, and delivery status updates for brokers and shippers.",
+    body: "Load progress is tracked from pickup check-in through signed delivery receipt. Status and ETA information are shared at the interval agreed when the load is booked, and delays are reported to the broker or shipper.",
+    deliverable: "Signed BOL/POD and load status updates",
     tasks: [
-      "Confirm pickup and send the first check call",
-      "Send location and ETA updates at the agreed intervals",
-      "Flag delays as they happen and re-confirm the delivery appointment",
+      "Confirm shipper pickup, piece count, and seal number",
+      "Share ETA and exception updates at the agreed interval",
+      "Submit signed delivery paperwork after unloading",
     ],
   },
   {
     id: "safety-and-compliance",
     number: "03",
+    code: "SAFE-03",
     title: "Safety & Compliance",
-    summary: "Keeps driver and vehicle files current.",
-    body: "Records are maintained so the documents are ready when a broker, auditor or inspector asks for them.",
+    summary: "Driver qualification, hours-of-service records, and equipment inspection files.",
+    body: "KVN maintains driver qualification files, ELD records, DVIRs, and FMCSA filing information so brokers and shippers can review compliance documents when a load is tendered.",
+    deliverable: "Driver, ELD, and equipment documentation on request",
     tasks: [
-      "Maintain driver qualification files and duty logs",
-      "Track medical card, licence and testing dates before they lapse",
-      "Assemble the documents requested during onboarding or an audit",
-    ],
-  },
-  {
-    id: "road-service",
-    number: "04",
-    title: "Road Service",
-    summary: "Handles breakdowns while the load is still moving.",
-    body: "When a truck goes down, the team coordinates the repair, the tow, or a swap — and keeps the broker informed the whole time.",
-    tasks: [
-      "Locate a repair shop or mobile technician on the route",
-      "Arrange towing or a replacement truck when the load cannot wait",
-      "Keep the broker updated while the truck is down",
+      "Maintain CDL, medical, and drug and alcohol program records",
+      "Review ELD logs and driver vehicle inspection reports",
+      "Keep FMCSA authority and MCS-150 filings current",
     ],
   },
 ] as const;
 
-/** The signature scroll timeline on the home page. */
+/** The signature scroll-pinned lifecycle on the home page. */
 export const loadStages = [
   {
     id: "find-and-book",
     number: "01",
-    title: "Find and book",
-    body: "The desk searches for a load that fits the truck, negotiates the rate, and accepts the offer.",
+    tag: "TENDER & RATE",
+    title: "Tender review",
+    body: "Dispatch reviews weight, commodity, pickup and delivery locations, appointment times, and accessorial terms against available power.",
   },
   {
     id: "rate-confirmation",
     number: "02",
+    tag: "EXECUTION",
     title: "Rate confirmation",
-    body: "The signed rate confirmation goes to the driver with pickup, delivery and payment terms.",
+    body: "Rates and appointment terms are confirmed in writing, with driver assignment and dispatch contact provided before pickup.",
   },
   {
     id: "pickup",
     number: "03",
-    title: "Pickup",
-    body: "The driver checks in at the shipper, and the first update goes to the broker.",
+    tag: "ORIGIN DOCK",
+    title: "Shipper check-in & load",
+    body: "The driver checks in at the shipper. BOL piece count, seal number, and loaded departure are recorded.",
   },
   {
     id: "in-transit",
     number: "04",
-    title: "In transit",
-    body: "Location and ETA updates go out at the agreed intervals. Delays are flagged as they happen.",
+    tag: "ACTIVE TRANSIT",
+    title: "Status & ETA updates",
+    body: "Location and ETA updates are shared at the agreed interval. Traffic, weather, and receiver scheduling changes are reported.",
   },
   {
     id: "delivery",
     number: "05",
-    title: "Delivery",
-    body: "The driver checks out at the receiver. Delivery time and any extra charges are recorded.",
+    tag: "DESTINATION",
+    title: "Receiver check-out & POD",
+    body: "Arrival and empty times are recorded. Detention and lumper documentation is noted at the dock.",
   },
   {
     id: "paperwork-and-invoice",
     number: "06",
-    title: "Paperwork and invoice",
-    body: "Signed documents are collected and the invoice goes out with the delivery record attached.",
+    tag: "SETTLEMENT",
+    title: "Billing packet",
+    body: "Signed BOL/POD, rate confirmation, and approved accessorial receipts are submitted together.",
   },
 ] as const;
 
 export const safetyTasks = [
-  "Keep driver qualification files, medical certificates and duty logs in order.",
-  "Track expiry dates — medical cards, licences and testing dates — and flag them before they lapse.",
-  "Prepare the documents brokers and auditors ask for: authority, insurance filing, W-9.",
-  "Keep the MCS-150 record current with FMCSA.",
+  {
+    title: "Driver Qualification & Credentials",
+    detail:
+      "CDL status, medical examiner certificates, and Clearinghouse records are maintained in driver qualification files.",
+  },
+  {
+    title: "ELD Hours-of-Service Records",
+    detail:
+      "Dispatch schedules are planned around recorded hours-of-service availability, and ELD logs are kept with the load file.",
+  },
+  {
+    title: "DVIR & Equipment Maintenance",
+    detail:
+      "Driver Vehicle Inspection Reports and service intervals are recorded for tractors and trailers.",
+  },
+  {
+    title: "FMCSA & Broker Records",
+    detail:
+      "Operating authority, MCS-150 filings, and federal insurance filings are linked to public SAFER and MOTUS records.",
+  },
+] as const;
+
+export const communicationCadence = [
+  {
+    stage: "Before Pickup",
+    timing: "At booking",
+    detail: "Rate confirmation, driver assignment, and dock instructions are shared with the broker.",
+  },
+  {
+    stage: "Shipper Check-In",
+    timing: "At arrival",
+    detail: "In/out times, BOL, piece count, and seal number are recorded.",
+  },
+  {
+    stage: "In Transit",
+    timing: "As agreed",
+    detail: "ETA and location updates are shared at the interval set on the rate confirmation.",
+  },
+  {
+    stage: "Exceptions",
+    timing: "As needed",
+    detail: "Dock delays, road issues, and appointment changes are reported by phone or email.",
+  },
+  {
+    stage: "Delivery & POD",
+    timing: "After unload",
+    detail: "Signed BOL/POD and approved accessorial receipts are submitted together.",
+  },
 ] as const;
 
 export const onboardingDocuments = [
-  { label: "Operating authority", detail: "For-hire motor carrier, property (except household goods), interstate — MC-1175265", publicRecord: true },
-  { label: "Insurance filing", detail: "On record with FMCSA — check it on the public Licensing & Insurance record", publicRecord: true },
-  { label: "W-9", detail: "On request — use the onboarding packet button below", publicRecord: false },
-  { label: "Certificate of insurance (COI)", detail: "On request — use the onboarding packet button below", publicRecord: false },
+  {
+    label: "FMCSA Operating Authority",
+    detail: "Active interstate for-hire property carrier authority (except household goods) under MC-1175265 and USDOT 3530636.",
+    publicRecord: true,
+    status: "Public SAFER Record",
+  },
+  {
+    label: "Federal Insurance Filings",
+    detail: "BIPD and cargo insurance filings on record with the Federal Motor Carrier Safety Administration via MOTUS.",
+    publicRecord: true,
+    status: "Public MOTUS Record",
+  },
+  {
+    label: "Completed IRS W-9",
+    detail: "Signed W-9 for KVN TRANSPORT INC (Lodi, CA) provided for broker setup.",
+    publicRecord: false,
+    status: "On Request / Setup",
+  },
+  {
+    label: "Certificate of Insurance (COI)",
+    detail: "Current COI listing coverage and certificate holder details provided for broker setup.",
+    publicRecord: false,
+    status: "On Request / Setup",
+  },
 ] as const;
 
 export const bookingSteps = [
-  { number: "01", title: "Send the lane", body: "Pickup and delivery, dates, and the rate or rate basis." },
-  { number: "02", title: "We confirm", body: "The desk confirms capacity and the rate by return." },
-  { number: "03", title: "Rate confirmation", body: "A signed rate confirmation comes back with the driver's contact." },
-  { number: "04", title: "Pickup and updates", body: "Pickup is confirmed, then updates at the agreed intervals through delivery." },
+  {
+    number: "01",
+    title: "Verify authority",
+    body: "Confirm USDOT 3530636 and MC-1175265 on FMCSA SAFER and MOTUS using the direct links on this page.",
+  },
+  {
+    number: "02",
+    title: "Request setup packet",
+    body: "Email or call to request the W-9, Certificate of Insurance, and carrier setup details.",
+  },
+  {
+    number: "03",
+    title: "Send load details",
+    body: "Share origin, destination, dates, weight, commodity, and rate basis.",
+  },
+  {
+    number: "04",
+    title: "Confirm & dispatch",
+    body: "Dispatch confirms available power, returns the signed rate confirmation, and provides driver contact.",
+  },
 ] as const;
 
-/** /about — the three principles, one sentence each. */
-export const principles = [
-  { term: "Kirat Karo", meaning: "Earn a living through honest work." },
-  { term: "Vand Chhako", meaning: "Share what you earn with others." },
-  { term: "Naam Japo", meaning: "Keep the name in mind." },
+export const driverHighlights = [
+  {
+    title: "Direct Driver Contact",
+    body: "Call or email with your CDL class, interstate experience, and preferred running area.",
+  },
+  {
+    title: "Load & Appointment Details",
+    body: "Review pickup, delivery, and dock instructions before the truck is dispatched.",
+  },
+  {
+    title: "Safety & Paperwork Support",
+    body: "Ask about driver qualification files, ELD procedures, and inspection paperwork.",
+  },
+  {
+    title: "Equipment & Lane Questions",
+    body: "Ask about assigned equipment and current lane availability before accepting a load.",
+  },
 ] as const;
 
 export const faqs = [
   {
-    question: "How do I verify KVN Transport before booking?",
-    answer: "Look up USDOT 3530636 on the FMCSA SAFER site. It shows the legal name, address, authority status, power units and drivers. The Licensing & Insurance record for MC-1175265 shows the insurance filings.",
+    question: "How do brokers and shippers verify KVN Transport Inc. before tendering a load?",
+    answer:
+      "Look up USDOT 3530636 on FMCSA SAFER and MC-1175265 on FMCSA MOTUS Licensing & Insurance. Direct verification links are available in the verification strip, footer, and broker onboarding page so compliance teams can confirm the legal name, Lodi CA address, operating authority, and federal insurance filings.",
   },
   {
-    question: "What authority does the company carry?",
-    answer: "For-hire motor carrier, property (except household goods), interstate, general freight. MC-1175265, USDOT 3530636, both active.",
+    question: "What operating authority does KVN Transport Inc. hold?",
+    answer:
+      "KVN TRANSPORT INC holds interstate for-hire motor carrier authority for property (except household goods) carrying general freight under USDOT 3530636 and MC-1175265, with an MCS-150 filing dated February 18, 2026 listing 12 power units and 12 drivers.",
   },
   {
-    question: "What documents do you provide for onboarding?",
-    answer: "Operating authority and insurance filings are public records at FMCSA. A W-9 and a certificate of insurance are sent on request.",
+    question: "How do I get your W-9, Certificate of Insurance (COI), and onboarding packet?",
+    answer:
+      "Email kvntrans13@gmail.com with your carrier setup link or certificate holder requirements, or call (209) 328-0212 to request the packet.",
   },
   {
-    question: "How do I get load updates?",
-    answer: "Updates run at the interval agreed at booking: a check call at pickup, location and ETA through transit, and a call the moment anything changes.",
+    question: "What load updates do you provide?",
+    answer:
+      "Pickup, ETA, and delivery status updates are shared at the interval agreed when the load is booked. Delays and appointment changes are reported by phone or email, and signed BOL/POD paperwork is submitted after delivery.",
   },
   {
-    question: "How do I apply to drive?",
-    answer: "Call or email the company directly. Tell us your CDL class, your experience and the lanes you run.",
+    question: "How do I ask about equipment and lanes?",
+    answer:
+      "Contact dispatch with your pickup and delivery points, dates, weight, and commodity. Publicly filed fleet counts are shown on the Equipment & Lanes page; equipment and lane availability are confirmed per load.",
+  },
+  {
+    question: "How do Class A CDL drivers contact KVN Transport Inc.?",
+    answer:
+      "Call (209) 328-0212 or email kvntrans13@gmail.com with your CDL class, interstate experience, and preferred running area to speak with the team.",
   },
 ] as const;

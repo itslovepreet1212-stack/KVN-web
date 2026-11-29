@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Dusk sky over a low horizon">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111521"/>
+      <stop offset="42%" stop-color="#20263a"/>
+      <stop offset="72%" stop-color="#544266"/>
+      <stop offset="100%" stop-color="#b07e93"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#f2b892" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#b77f9e" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#b77f9e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5eee7" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f5eee7" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#262a3c"/>
+      <stop offset="100%" stop-color="#171b28"/>
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151926"/>
+      <stop offset="100%" stop-color="#0d1019"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <circle cx="1168" cy="626" r="46" fill="#f4c39e" opacity="0.82"/>
+  <path d="M0 610 L120 560 L220 586 L354 512 L470 572 L590 520 L720 576 L846 530 L968 574 L1090 520 L1210 570 L1340 526 L1468 582 L1600 542 L1600 900 L0 900 Z" fill="url(#ridgeFar)" opacity="0.86"/>
+  <path d="M0 690 C160 646 280 672 404 650 C540 626 640 664 776 638 C924 610 1010 662 1140 638 C1284 612 1400 654 1600 620 L1600 900 L0 900 Z" fill="url(#ridgeNear)" opacity="0.96"/>
+  <path d="M0 570 L1600 570 L1600 900 L0 900 Z" fill="url(#fog)"/>
+  <g fill="#f5eee7" opacity="0.24">
+    <ellipse cx="280" cy="704" rx="320" ry="34"/>
+    <ellipse cx="980" cy="742" rx="420" ry="40"/>
+    <ellipse cx="1420" cy="690" rx="240" ry="28"/>
+  </g>
+</svg>

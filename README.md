@@ -171,8 +171,8 @@ route lists in the check scripts.
   The favicon/app icons are generated in `app/`.
 - `public/map/us-map-dark.svg` — custom illustration, not a photo. No stock
   photos should be added without explicit approval.
-- `app/privacy/page.tsx` and `app/terms/page.tsx` are drafts marked **owner and
-  legal review needed**. Replace the wording with reviewed legal copy.
+- `app/privacy/page.tsx` and `app/terms/page.tsx` use plain-language copy only.
+  Replace the wording with reviewed legal copy before final publication.
 
 ### 3. Environment variables (`.env.local` locally, Vercel in production)
 
@@ -183,7 +183,7 @@ route lists in the check scripts.
 | `CONTACT_TO_EMAIL` | Inbox for enquiries; defaults to the email in `content/site.ts`. |
 | `RESEND_FROM_EMAIL` | A sender address verified in Resend. |
 | `TURNSTILE_SECRET_KEY` + `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Set both to enable Turnstile, or neither to disable it. Set them **before** the build so the CSP allows Cloudflare. |
-| `NEXT_PUBLIC_ANALYTICS_ENABLED` | `true` enables privacy-friendly Vercel Analytics and shows the footer notice; default `false`. |
+| `NEXT_PUBLIC_ANALYTICS_ENABLED` | `true` enables Vercel Analytics; default `false`. |
 
 ### 4. Content rules to keep
 
@@ -209,5 +209,4 @@ Describe teams by what they do and link to the public FMCSA records.
 5. If you add a custom domain, add it in Vercel, update `SITE_URL` to that
    domain, and redeploy so canonical URLs and the sitemap match.
 6. Enable Vercel Analytics in the Vercel dashboard only if
-   `NEXT_PUBLIC_ANALYTICS_ENABLED=true` is set; the footer notice appears
-   automatically with the flag.
+   `NEXT_PUBLIC_ANALYTICS_ENABLED=true` is set.

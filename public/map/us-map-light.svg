@@ -3,10 +3,10 @@
   <title>Blank map of the United States, territories not included</title>
 <defs>
 <style type="text/css">
-.state {fill:#E4DED3}                        /* default color for all states not specified below */
-.borders {stroke:#F8F6F1; stroke-width:1}    /* color and width of borders between states */
-.dccircle {display:yes}                      /* set display to yes to show the circle for the District of Columbia, or none to hide it */
-.separator1 {stroke:#D5CEC1; stroke-width:2} /* color and width of lines around Alaska and Hawaii */
+.state {fill:#242836} /* dusk outline, tinted for the Dusk theme */
+.borders {stroke:#3b4051; stroke-width:1} /* color and width of borders between states */
+.dccircle {display:yes} /* set display to yes to show the circle for the District of Columbia, or none to hide it */
+.separator1 {stroke:#31364a; stroke-width:2} /* color and width of lines around Alaska and Hawaii */
 
 /* Individual states can be colored as follows:
 .ks,.mt,.pa {fill:#DED8CC}

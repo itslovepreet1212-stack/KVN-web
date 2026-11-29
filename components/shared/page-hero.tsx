@@ -1,32 +1,72 @@
+import { StageSky } from "@/components/shared/stage-sky";
+import { TiltCard3D } from "@/components/shared/tilt-card-3d";
+
 type PageHeroProps = {
   label: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
-  /** Short verified facts shown in a hairline strip below the lede. */
+  /** Short verified facts shown in a glass record panel beside the headline. */
   facts?: Array<{ label: string; value: React.ReactNode }>;
 };
 
-/** Shared top band for inner pages — paper, left-aligned, record strip. */
+/** Shared Obsidian Command stage for inner pages. */
 export function PageHero({ label, title, lede, facts }: PageHeroProps) {
-  return (
-    <section className="border-b border-paper-line bg-paper text-ink">
-      <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-6 md:py-16">
-        <p className="label text-signal-ink">{label}</p>
-        <h1 className="mt-4 max-w-4xl font-display text-h1 font-semibold tracking-tight text-ink">
-          {title}
-        </h1>
-        {lede && <p className="mt-5 max-w-2xl text-lede text-steel-ink">{lede}</p>}
+  const hasFacts = Boolean(facts?.length);
 
-        {facts && facts.length > 0 && (
-          <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-paper-line pt-6">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex items-baseline gap-2">
-                <dt className="label text-steel-ink">{fact.label}</dt>
-                <dd className="text-sm font-medium text-ink">{fact.value}</dd>
+  return (
+    <section className="stage stage--inner telemetry-grid" aria-labelledby="page-heading">
+      <StageSky />
+      <div className="stage__scrim" aria-hidden="true" />
+
+      <div
+        className={`mx-auto grid max-w-[1280px] stage__grid px-4 md:px-6 ${
+          hasFacts ? "" : "stage__grid--solo"
+        }`}
+      >
+        <div className="stage__text">
+          <p className="label text-amber">{label}</p>
+          <h1 id="page-heading" className="mt-4 font-display text-h1 font-semibold text-ink">
+            {title}
+          </h1>
+          {lede && <p className="mt-5 max-w-xl text-lede text-ink-2">{lede}</p>}
+        </div>
+
+        {hasFacts && (
+          <TiltCard3D className="w-full max-w-[560px] justify-self-end">
+            <div className="run glass">
+              <div className="run__head">
+                <div>
+                  <p className="run__title">On the Federal Record</p>
+                  <p className="run__meta">FMCSA public filing · KVN TRANSPORT INC</p>
+                </div>
+                <span className="chip">
+                  <span className="chip__dot" aria-hidden="true" />
+                  Verified
+                </span>
               </div>
-            ))}
-          </dl>
+              <dl className="space-y-0">
+                {facts?.map((fact) => (
+                  <div key={fact.label} className="acct">
+                    <dt className="acct__name">
+                      {fact.label}
+                      <span className="acct__sub">Public record</span>
+                    </dt>
+                    <dd className="record acct__state text-amber">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </TiltCard3D>
         )}
+      </div>
+
+      <div className="stage__foot">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3.5 md:px-6">
+          <span className="record text-xs text-muted">
+            KVN TRANSPORT INC · LODI, CA 95242 · USDOT 3530636
+          </span>
+          <span aria-hidden className="label text-amber">↓</span>
+        </div>
       </div>
     </section>
   );

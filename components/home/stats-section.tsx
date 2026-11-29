@@ -9,7 +9,7 @@ function formatDate(iso: string): string {
   return `${d} ${months[Number(m) - 1]} ${y}`;
 }
 
-/** Stats — only figures confirmed in content/site.ts are rendered. */
+/** Verified Public Filing Ledger — only confirmed FMCSA figures render. */
 export function StatsSection() {
   const powerUnits = confirmed(fleet.powerUnits);
   const drivers = confirmed(fleet.drivers);
@@ -20,17 +20,23 @@ export function StatsSection() {
     powerUnits !== null && {
       value: powerUnits,
       label: "Power units",
-      note: "Trucks on the road",
+      note: "Power units · MCS-150",
     },
     drivers !== null && {
       value: drivers,
-      label: "Drivers",
-      note: "On the roster",
+      label: "CDL drivers",
+      note: "Registered roster · MCS-150",
     },
     {
       value: site.authority.status,
-      label: "FMCSA authority",
-      note: `MC-${site.mc} · for-hire · interstate`,
+      label: "Operating status",
+      note: `MC-${site.mc} · Interstate`,
+      isText: true,
+    },
+    {
+      value: "Property",
+      label: "Cargo class",
+      note: "General freight · For-hire",
       isText: true,
     },
   ].filter(Boolean) as Array<{
@@ -41,45 +47,35 @@ export function StatsSection() {
   }>;
 
   return (
-    <section aria-labelledby="stats-heading" className="bg-ink text-white">
+    <section aria-labelledby="stats-heading" className="bg-paper-2 text-ink">
       <div className="mx-auto max-w-[1280px] px-4 py-16 md:px-6 md:py-24">
         <SectionHeading
           id="stats-heading"
-          label="02 — On the record"
-          title="Numbers anyone can check."
-          lede="The fleet figures below come from the MCS-150 the company filed with FMCSA — public records, not marketing."
+          label="02 — Fleet & Authority"
+          title="Fleet counts from the public record."
+          lede="The figures below are taken from KVN Transport Inc.'s FMCSA MCS-150 filing and operating authority record."
         />
 
-        <dl className="mt-12 grid grid-cols-1 border-t border-white/15 sm:grid-cols-3">
+        <dl className="tally mt-12">
           {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="border-b border-white/15 py-8 sm:border-b-0 sm:border-r sm:px-8 sm:first:pl-0 sm:last:border-r-0"
-            >
-              <dt className="label text-amber">{stat.label}</dt>
-              <dd className="mt-3">
+            <div key={stat.label} className="min-w-0">
+              <dt>{stat.label}</dt>
+              <dd>
                 {stat.isText ? (
-                  <span
-                    className="block font-display text-h2 font-semibold tracking-tight text-white"
-                    style={{ fontSize: "var(--text-h2)" }}
-                  >
-                    {stat.value}
-                  </span>
+                  <span className="block">{stat.value}</span>
                 ) : (
-                  <CountUp
-                    value={stat.value as number}
-                    className="record block text-h1 font-medium text-white"
-                    style={{ fontSize: "var(--text-h1)" }}
-                  />
+                  <CountUp value={stat.value as number} className="record block text-amber" />
                 )}
-                <span className="mt-2 block text-sm text-steel">{stat.note}</span>
+                <span className="mt-2 block font-sans text-xs font-normal tracking-normal text-muted">
+                  {stat.note}
+                </span>
               </dd>
             </div>
           ))}
         </dl>
 
-        <p className="record label mt-8 text-steel">
-          MCS-150 last filed {formatDate(site.mcs150Filed)} · USDOT {site.usdot}
+        <p className="record label mt-8 text-muted">
+          MCS-150 last filed {formatDate(site.mcs150Filed)} · USDOT {site.usdot} · MC-{site.mc}
         </p>
       </div>
     </section>

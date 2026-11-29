@@ -1,68 +1,92 @@
-/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4
- * Hallmark · design-system: design.md · theme: Coral · genre: modern-minimal
- * Palette anchor: warm coral (hue 30). Neutral tints lean warm (hue 60–80).
- * Contrast verified: ink/paper 16.6:1 · muted/paper 6.0:1 · accent-ink/accent 4.9:1.
+/* KVN Transport Inc. — Carbon Freight Command Tokens
+ * Theme: Obsidian Carbon + Chrome Bone + Signal Crimson + Highway Amber
+ * Contrast verified: ink/paper >16:1 · muted/paper >7.5:1 · accent-ink/accent >5.6:1
  */
 :root {
-  /* Colour — paper */
-  --color-paper:       oklch(97% 0.008 70);
-  --color-paper-2:     oklch(94% 0.012 68);
-  --color-paper-3:     oklch(90% 0.014 66);
-  --color-white:       oklch(99% 0.005 70);
+  /* Colour — Obsidian & Machined Graphite */
+  --color-paper:        oklch(11.5% 0.008 255);
+  --color-paper-2:      oklch(15.5% 0.010 255);
+  --color-paper-3:      oklch(20%   0.012 255);
+  --color-white:        oklch(100%  0     0);
+  --color-shade:        oklch(6%    0.008 255);
 
-  /* Colour — structure */
-  --color-rule:        oklch(86% 0.012 70);
-  --color-rule-2:      oklch(75% 0.014 68);
-  --color-muted:       oklch(48% 0.012 65);
-  --color-ink-2:       oklch(32% 0.014 62);
-  --color-ink:         oklch(20% 0.020 60);
-  --color-ink-deep:    oklch(16% 0.018 60);
+  /* Colour — Structure & Chrome */
+  --color-rule:         oklch(27%   0.012 255);
+  --color-rule-2:       oklch(36%   0.014 255);
+  --color-muted:        oklch(71%   0.012 255);
+  --color-ink-2:        oklch(87%   0.007 255);
+  --color-ink:          oklch(97%   0.004 85);
 
-  /* Colour — the single accent */
-  --color-accent:       oklch(56% 0.17 30);
-  --color-accent-deep:  oklch(48% 0.17 30);
-  --color-accent-ink:   oklch(99% 0.005 70);
-  --color-focus:        oklch(50% 0.18 30);
-  --color-warm-cream:   oklch(84% 0.05 70);
-  --color-steel-light:  oklch(80% 0.012 70);
+  /* Colour — KVN Signal Crimson & Highway Amber */
+  --color-accent:       oklch(53%   0.215 26);
+  --color-accent-hi:    oklch(63%   0.21  26);
+  --color-accent-lo:    oklch(44%   0.19  26);
+  --color-accent-deep:  oklch(47%   0.20  26);
+  --color-accent-ink:   oklch(99%   0.002 85);
+  --color-accent-soft:  oklch(93%   0.035 26);
+  --color-accent-2:     oklch(80%   0.145 75);
+  --color-accent-2-lo:  oklch(66%   0.14  68);
+  --color-dusk:         oklch(63%   0.21  26);
+  --color-focus:        oklch(80%   0.145 75);
+  --color-fog:          oklch(14%   0.010 255);
 
-  /* Legacy semantic aliases — keep existing utility classes token-backed */
+  /* Colour — Warm Concrete Bone Wells */
+  --color-well:         oklch(96.2% 0.004 85);
+  --color-well-2:       oklch(92.5% 0.006 85);
+  --color-well-ink:     oklch(15%   0.012 255);
+  --color-well-muted:   oklch(42%   0.014 255);
+  --color-well-rule:    oklch(85%   0.008 85);
+  --color-card:         oklch(99.5% 0.002 85);
+
+  /* Colour — Smoked Obsidian Glass */
+  --glass:              oklch(15.5% 0.012 255 / 0.74);
+  --glass-2:            oklch(21%   0.014 255 / 0.65);
+  --glass-edge:         oklch(100% 0 0 / 0.12);
+  --glass-blur:         20px;
+  --glass-hi:           inset 0 1px 0 oklch(100% 0 0 / 0.12), inset 0 0 0 1px oklch(100% 0 0 / 0.05);
+  --shadow-card:        0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 64px -24px oklch(4% 0.01 255 / 0.75);
+
+  /* Legacy semantic aliases — keep utility classes token-backed */
   --color-graphite:      var(--color-paper-2);
   --color-graphite-soft: var(--color-paper-3);
   --color-graphite-line: var(--color-rule);
-  --color-signal:        var(--color-accent);
-  --color-signal-deep:   var(--color-accent-deep);
-  --color-signal-ink:    var(--color-accent-deep);
-  --color-amber:         var(--color-warm-cream);
+  --color-paper-bright:  var(--color-paper-2);
   --color-paper-line:    var(--color-rule);
-  --color-paper-bright:  var(--color-paper);
-  --color-steel:         var(--color-steel-light);
+  --color-signal:        var(--color-accent-hi);
+  --color-signal-deep:   var(--color-accent);
+  --color-signal-ink:    var(--color-accent-hi);
+  --color-amber:         var(--color-accent-2);
+  --color-steel:         var(--color-muted);
   --color-steel-ink:     var(--color-muted);
 
-  /* Type — Geist for display + body; mono is the records register only */
-  --font-display: var(--font-geist), "Geist", system-ui, sans-serif;
-  --font-body:    var(--font-geist), "Geist", system-ui, sans-serif;
-  --font-sans:    var(--font-geist), "Geist", system-ui, sans-serif;
+  /* Type — Archivo for precision display, Inter for body, JetBrains Mono for records */
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono:    var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 
   --display-weight: 600;
-  --tracking-display: -0.025em;
-  --tracking-label: 0.12em;
+  --tracking-display: -0.028em;
+  --tracking-label: 0.14em;
 
-  /* Fluid type — major-third steps, clamp caps at 5.25rem */
-  --text-xs:      0.75rem;
+  /* Fluid type scale */
+  --text-xs:      0.8125rem;
   --text-sm:      0.875rem;
-  --text-md:      1.125rem;
-  --text-lg:      1.375rem;
-  --text-xl:      1.75rem;
-  --text-2xl:     2.25rem;
-  --text-lede:    clamp(1.0625rem, 0.4vw + 1rem, 1.3125rem);
-  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-h1:      clamp(2.25rem, 4vw + 0.75rem, 3.75rem);
-  --text-h2:      clamp(1.75rem, 2.5vw + 0.75rem, 2.75rem);
-  --text-h3:      clamp(1.25rem, 1.2vw + 0.85rem, 1.75rem);
-  --text-h4:      clamp(1.0625rem, 0.6vw + 0.9rem, 1.25rem);
-  --text-label:   0.6875rem;
+  --text-md:      1rem;
+  --text-lg:      1.125rem;
+  --text-xl:      1.5rem;
+  --text-2xl:     1.875rem;
+  --text-3xl:     2.375rem;
+  --text-display: clamp(2.5rem, 3.6vw + 1rem, 4.75rem);
+  --text-section: clamp(1.95rem, 1.8vw + 1.15rem, 3rem);
+  --text-title:   clamp(1.125rem, 0.45vw + 1rem, 1.375rem);
+  --text-lede:    clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+
+  --text-h1:      clamp(2.25rem, 3vw + 1rem, 3.75rem);
+  --text-h2:      var(--text-section);
+  --text-h3:      var(--text-title);
+  --text-h4:      1.0625rem;
+  --text-label:   0.75rem;
 
   /* Spacing — 4pt scale */
   --space-3xs: 0.125rem;
@@ -76,24 +100,32 @@
   --space-3xl: 6rem;
   --space-4xl: 9rem;
 
+  /* Section rhythm */
+  --section-gap-s: 104px;
+  --section-gap:   136px;
+  --section-gap-l: 168px;
+  --container:     1280px;
+  --gutter:        64px;
+
   /* Lines, radius, motion */
   --rule-hair: 1px;
-  --rule-fine: 2px;
-  --radius-card: 14px;
-  --radius-control: 999px;
-  --radius-pill: 999px;
+  --radius-card:   16px;
+  --radius-inner:  10px;
+  --radius-control: 10px;
+  --radius-pill:   999px;
 
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms;
-  --dur-short: 200ms;
-  --dur-long:  420ms;
+  --dur-short: 240ms;
+  --dur-long:  560ms;
 
   --z-base: 1;
   --z-raised: 10;
   --z-dropdown: 100;
   --z-sticky: 200;
+  --z-sticky-nav: 300;
   --z-modal: 400;
   --z-toast: 500;
 }

@@ -35,7 +35,7 @@ declare global {
   }
 }
 
-const labelClass = "label mb-2 block text-steel-ink";
+const labelClass = "label mb-2 block text-muted";
 const controlClass = "control";
 
 export function ContactForm({
@@ -56,7 +56,7 @@ export function ContactForm({
     if (widgetId.current) return;
     widgetId.current = window.turnstile.render(containerRef.current, {
       sitekey: turnstileSiteKey,
-      theme: "light",
+      theme: "dark",
       callback: () => setVerifyError(""),
       "expired-callback": () => setVerifyError("Verification expired. Please verify again."),
       "error-callback": () => setVerifyError("Verification failed. Please try again."),
@@ -77,14 +77,14 @@ export function ContactForm({
   return (
     <div className="card p-6 md:p-9">
       {!emailConfigured && (
-        <div className="mb-8 border-l-2 border-signal bg-graphite px-5 py-4 text-sm leading-relaxed text-ink">
+        <div className="mb-8 border-l-2 border-accent bg-paper-2 px-5 py-4 text-sm leading-relaxed text-ink">
           <p>
-            Email sending is not connected yet. Submitting this form will not send a
-            message — you will get a prefilled email link instead.
+            Email delivery is not connected yet. Use the prefilled email link below, or call
+            {site.phone.display} to reach us now.
           </p>
           <a
             href={mailtoFallback}
-            className="mt-3 inline-flex min-h-11 items-center text-ink underline decoration-signal decoration-1 underline-offset-4 hover:text-signal-ink"
+            className="mt-3 inline-flex min-h-11 items-center text-ink underline decoration-accent decoration-1 underline-offset-4 hover:text-accent-2"
           >
             Open the email now
           </a>
@@ -257,16 +257,16 @@ export function ContactForm({
             aria-live="polite"
             className={`border-l-2 px-5 py-4 text-sm leading-relaxed ${
               state.status === "sent"
-                ? "border-signal bg-paper text-ink"
-                : "border-amber bg-paper text-ink"
+                ? "border-accent bg-paper-2 text-ink"
+                : "border-accent-2 bg-paper-2 text-ink"
             }`}
           >
             <p>{state.message}</p>
-            {errorFor("form") && <p className="mt-2 text-signal-ink">{errorFor("form")}</p>}
+            {errorFor("form") && <p className="mt-2 text-accent-2">{errorFor("form")}</p>}
             {state.mailto && (
               <a
                 href={state.mailto}
-                className="mt-3 inline-flex min-h-11 items-center text-ink underline decoration-signal decoration-1 underline-offset-4 hover:text-signal-ink"
+                className="mt-3 inline-flex min-h-11 items-center text-ink underline decoration-accent decoration-1 underline-offset-4 hover:text-accent-2"
               >
                 Open a prefilled email
               </a>

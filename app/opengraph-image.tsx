@@ -1,25 +1,20 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { site } from "@/content/site";
 
-/** Social share card — composed from CSS and the supplied logo, no stock imagery. */
+/** Social share card — composed from precision geometry and verified FMCSA data. */
 export const alt =
   "KVN Transport Inc — US for-hire motor carrier, USDOT 3530636, Lodi, California";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* Hex translations of the locked Coral tokens, for satori (no oklch support). */
-const paper = "#f9f4ef";
-const ink = "#1d140d";
-const steel = "#635c57";
-const signal = "#c44132";
+const obsidian = "#08090C";
+const graphite = "#12141B";
+const ink = "#F7F6F2";
+const muted = "#9FA5B2";
+const crimson = "#EF473A";
+const amber = "#F0AD3C";
 
 export default async function Image() {
-  // The small logo keeps the ImageResponse bundle well under 500 KB.
-  const logo = await readFile(join(process.cwd(), "public/brand/kvn-logo-sm.png"));
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-
   return new ImageResponse(
     (
       <div
@@ -28,74 +23,113 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: paper,
+          background: `radial-gradient(circle at 88% 18%, rgba(239, 71, 58, 0.20) 0%, transparent 45%), linear-gradient(135deg, ${obsidian} 0%, ${graphite} 100%)`,
           color: ink,
           padding: 64,
           fontFamily: "sans-serif",
+          position: "relative",
         }}
       >
+        {/* Top bar */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 16, height: 16, background: signal }} />
-            <div style={{ fontSize: 24, letterSpacing: 4, color: ink }}>{site.name.toUpperCase()}</div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "10px 18px",
+                borderRadius: 10,
+                background: "#0B0D13",
+                border: "1px solid rgba(255,255,255,0.18)",
+                fontSize: 24,
+                fontWeight: 800,
+                letterSpacing: 3,
+                color: ink,
+              }}
+            >
+              KVN
+            </div>
+            <div style={{ fontSize: 22, letterSpacing: 3, color: ink, fontWeight: 600 }}>
+              {site.legalName}
+            </div>
           </div>
-          <div style={{ fontSize: 22, color: steel, letterSpacing: 1 }}>
-            {`USDOT ${site.usdot}`}
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              padding: "8px 18px",
+              borderRadius: 999,
+              border: "1px solid rgba(240, 173, 60, 0.35)",
+              background: "rgba(240, 173, 60, 0.10)",
+              fontSize: 20,
+              color: amber,
+              letterSpacing: 1,
+            }}
+          >
+            {`USDOT ${site.usdot} · MC-${site.mc}`}
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 96 }}>
-          <div style={{ fontSize: 24, letterSpacing: 4, color: signal }}>
-            INTERSTATE GENERAL FREIGHT
+        {/* Main title */}
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 76 }}>
+          <div style={{ fontSize: 20, letterSpacing: 4, color: amber, fontWeight: 600 }}>
+            AUTHORIZED INTERSTATE FOR-HIRE CARRIER
           </div>
           <div
             style={{
-              fontSize: 78,
+              fontSize: 72,
               lineHeight: 1.04,
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: -2,
-              marginTop: 24,
-              maxWidth: 980,
+              marginTop: 22,
+              maxWidth: 1020,
             }}
           >
-            General freight,
+            Interstate freight,
           </div>
           <div
             style={{
-              fontSize: 78,
+              fontSize: 72,
               lineHeight: 1.04,
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: -2,
-              maxWidth: 980,
+              maxWidth: 1020,
             }}
           >
-            dispatched in-house.
+            based in Lodi, CA.
           </div>
-          <div style={{ width: 190, height: 4, background: signal, marginTop: 38 }} />
-          <div style={{ fontSize: 28, color: steel, marginTop: 28 }}>
-            {`${site.address.city}, ${site.address.region} · MC-${site.mc}`}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              marginTop: 34,
+            }}
+          >
+            <div style={{ width: 120, height: 4, borderRadius: 999, background: crimson }} />
+            <div style={{ width: 32, height: 4, borderRadius: 999, background: amber }} />
           </div>
         </div>
 
+        {/* Footer strip */}
         <div
           style={{
             display: "flex",
             marginTop: "auto",
             justifyContent: "space-between",
-            alignItems: "flex-end",
+            alignItems: "center",
+            borderTop: "1px solid rgba(255,255,255,0.12)",
+            paddingTop: 28,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              background: ink,
-              padding: 12,
-            }}
-          >
-            <img src={logoSrc} alt="" style={{ width: 176, height: 99, objectFit: "contain" }} />
+          <div style={{ fontSize: 24, color: muted }}>
+            {`${site.address.display} · ${site.phone.display}`}
           </div>
-          <div style={{ fontSize: 20, color: steel, letterSpacing: 1 }}>
-            VERIFY US · FMCSA PUBLIC RECORD
+          <div style={{ fontSize: 20, color: ink, letterSpacing: 2 }}>
+            {`USDOT ${site.usdot} · MC-${site.mc}`}
           </div>
         </div>
       </div>

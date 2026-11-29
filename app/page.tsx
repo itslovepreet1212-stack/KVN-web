@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/hero";
 import { VerifyStrip } from "@/components/home/verify-strip";
+import { Corridor3DStage } from "@/components/home/corridor-3d-stage";
 import { ServicesSection } from "@/components/home/services-section";
 import { StatsSection } from "@/components/home/stats-section";
 import { LoadTimeline } from "@/components/home/load-timeline";
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <Hero />
       <VerifyStrip />
+      <Corridor3DStage />
       <ServicesSection />
       <StatsSection />
       <LoadTimeline />

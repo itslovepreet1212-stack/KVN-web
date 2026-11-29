@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionRuntime } from "@/components/motion/motion-runtime";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { organizationJsonLd, siteDescription, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-/* Fonts are self-hosted by next/font — no requests to Google at runtime. */
-const geist = Geist({
-  variable: "--font-geist",
+/* Self-hosted by next/font — zero runtime font requests. */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const jetbrainsMono = Geist_Mono({
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -50,15 +60,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
-        {/* Native script is correct for non-executable structured data. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: organizationJsonLd }}
         />
         <MotionRuntime />
+        <ScrollProgress />
         {analyticsEnabled && <SiteAnalytics />}
         <a href="#main" className="skip-link">
           Skip to content

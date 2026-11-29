@@ -7,7 +7,7 @@ type SectionHeadingProps = {
   title: React.ReactNode;
   /** Optional supporting paragraph. */
   lede?: React.ReactNode;
-  /** Light sections use dark text; dark proof rails use paper text. */
+  /** Dark = night paper; light = bone well. Both use the same ink token. */
   tone?: "dark" | "light";
   className?: string;
   /** Heading level for the document outline. */
@@ -26,22 +26,21 @@ export function SectionHeading({
   as: Heading = "h2",
   id,
 }: SectionHeadingProps) {
-  const isDark = tone === "dark";
+  const onWell = tone === "light";
 
   return (
     <div className={cn("max-w-2xl", className)}>
-      <p className={cn("label", isDark ? "text-amber" : "text-signal-ink")}>{label}</p>
+      <p className={cn("label", onWell ? "text-accent-deep" : "text-accent-2")}>{label}</p>
       <Heading
         id={id}
         className={cn(
-          "mt-4 font-display text-h2 font-semibold tracking-tight",
-          isDark ? "text-white" : "text-ink",
+          "mt-4 font-display text-section font-medium text-ink",
         )}
       >
         {title}
       </Heading>
       {lede && (
-        <p className={cn("mt-4 max-w-xl text-lede", isDark ? "text-steel" : "text-steel-ink")}>
+        <p className={cn("mt-4 max-w-xl text-lede text-muted")}>
           {lede}
         </p>
       )}
